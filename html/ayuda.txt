@@ -1,0 +1,9 @@
+Ayuda Outify
+
+Bienvenido a Outify, tu app de subastas de moda.
+
+- Explora las subastas activas en la pantalla principal.
+- Regístrate como usuario para poder crear y gestionar tus propias subastas.
+- Usa el formulario de contacto si tienes cualquier consulta o incidencia.
+
+Para poner en marcha la api local ejecuta: npm run api

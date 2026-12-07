@@ -45,6 +45,21 @@ const reglas = {
     )
 };
 
+// Elementos de estado visibles
+const estadoEnviando = document.createElement("p");
+estadoEnviando.id = "estadoEnviando";
+estadoEnviando.className = "estadoCargando";
+estadoEnviando.hidden = true;
+estadoEnviando.textContent = "Enviando mensaje…";
+
+const estadoError = document.createElement("p");
+estadoError.id = "estadoErrorContacto";
+estadoError.className = "mensajeError";
+estadoError.hidden = true;
+
+const formPadre = formularios.closest("section") || formularios.parentElement;
+formPadre.append(estadoEnviando, estadoError);
+
 function mostrarError(nombreCampo, mensaje) {
     const campo = campos[nombreCampo];
     const zonaError = document.getElementById(`error-${nombreCampo}`);
@@ -113,14 +128,18 @@ function limpiarFormulario() {
     actualizarContador();
 }
 
-formularios.addEventListener("submit", (evento) => {
+formularios.addEventListener("submit", async (evento) => {
     evento.preventDefault();
+
+    estadoEnviando.hidden = false;
+    estadoError.hidden = true;
     estadoEnvio.textContent = "";
 
     Object.keys(reglas).forEach((nombreCampo) => tocados.add(nombreCampo));
 
     const primerConError = validarTodo();
     if (primerConError) {
+        estadoEnviando.hidden = true;
         primerConError.focus();
         return;
     }
@@ -135,11 +154,19 @@ formularios.addEventListener("submit", (evento) => {
         fecha: new Date().toISOString()
     };
 
-    crear(COLECCION, mensaje);
+    try {
+        await crear(COLECCION, mensaje);
 
-    limpiarFormulario();
-    pintarMensaje();
-    estadoEnvio.textContent = "Mensaje enviado, ya le responderemos";
+        limpiarFormulario();
+        await pintarMensaje();
+        estadoEnvio.textContent = "Mensaje enviado, ya le responderemos";
+    } catch (error) {
+        estadoError.hidden = false;
+        estadoError.textContent = `No se pudo enviar el mensaje: ${error.message}`;
+        console.error(error);
+    } finally {
+        estadoEnviando.hidden = true;
+    }
 });
 
 function textoMotivo(valor) {
@@ -147,8 +174,8 @@ function textoMotivo(valor) {
     return opcion ? opcion.textContent : valor;
 }
 
-function pintarMensaje() {
-    const mensajes = obtenerTodos(COLECCION);
+async function pintarMensaje() {
+    const mensajes = await obtenerTodos(COLECCION);
 
     listaMensajes.replaceChildren();
     sinMensajes.hidden = mensajes.length > 0;
@@ -200,14 +227,21 @@ function pintarMensaje() {
     });
 }
 
-listaMensajes.addEventListener("click", (evento) => {
+listaMensajes.addEventListener("click", async (evento) => {
     const boton = evento.target.closest("button[data-accion]");
     if (boton === null) {
         return;
     }
 
     const id = Number(boton.dataset.id);
-    if (obtenerPorId(COLECCION, id) === null) {
+    let existe;
+    try {
+        existe = await obtenerPorId(COLECCION, id);
+    } catch (error) {
+        console.error(error);
+        return;
+    }
+    if (existe === null) {
         return;
     }
 
@@ -218,13 +252,23 @@ listaMensajes.addEventListener("click", (evento) => {
     }
 });
 
-btnConfirmarBorrar.addEventListener("click", () => {
+btnConfirmarBorrar.addEventListener("click", async () => {
+    estadoEnviando.hidden = false;
+    estadoError.hidden = true;
+
     if (idABorrar !== null) {
-        borrar(COLECCION, idABorrar);
-        idABorrar = null;
+        try {
+            await borrar(COLECCION, idABorrar);
+            idABorrar = null;
+        } catch (error) {
+            estadoError.hidden = false;
+            estadoError.textContent = `No se pudo borrar el mensaje: ${error.message}`;
+            console.error(error);
+        }
     }
     dialogoBorrar.close();
-    pintarMensaje();
+    await pintarMensaje();
+    estadoEnviando.hidden = true;
 });
 
 btnCancelarBorrar.addEventListener("click", () => {

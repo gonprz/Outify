@@ -44,6 +44,21 @@ const reglas = {
     condiciones: () => validarCondiciones(campos.condiciones.checked)
 };
 
+// Elementos de estado visibles
+const estadoGuardando = document.createElement("p");
+estadoGuardando.id = "estadoGuardando";
+estadoGuardando.className = "estadoCargando";
+estadoGuardando.hidden = true;
+estadoGuardando.textContent = "Guardando cambios…";
+
+const estadoError = document.createElement("p");
+estadoError.id = "estadoErrorRegistro";
+estadoError.className = "mensajeError";
+estadoError.hidden = true;
+
+const formularioPadre = formulario.closest("section") || formulario.parentElement;
+formularioPadre.append(estadoGuardando, estadoError);
+
 function mostrarError(nombreCampo, mensaje) {
     const campo = campos[nombreCampo];
     const zonaError = document.getElementById(`error-${nombreCampo}`);
@@ -133,13 +148,17 @@ function entrarModoEditar(usuario) {
 
 btnCancelar.addEventListener("click", entrarModoCrear);
 
-formulario.addEventListener("submit", (evento) => {
+formulario.addEventListener("submit", async (evento) => {
     evento.preventDefault();
+
+    estadoGuardando.hidden = false;
+    estadoError.hidden = true;
 
     Object.keys(campos).forEach((nombreCampo) => camposTocados.add(nombreCampo));
 
     const primerConError = validarTodo();
     if (primerConError) {
+        estadoGuardando.hidden = true;
         primerConError.focus();
         return;
     }
@@ -148,17 +167,26 @@ formulario.addEventListener("submit", (evento) => {
         nombre: campos.nombre.value.trim(),
         correo: campos.correo.value.trim(),
         fechaNacimiento: campos.fechaNacimiento.value,
-        condiciones: campos.condiciones.checked
+        condiciones: campos.condiciones.checked,
+        foto: "assets/img/pfp.jpg"
     };
 
-    if (idEditando === null) {
-        crear(COLECCION, usuario);
-    } else {
-        actualizar(COLECCION, idEditando, usuario);
-    }
+    try {
+        if (idEditando === null) {
+            await crear(COLECCION, usuario);
+        } else {
+            await actualizar(COLECCION, idEditando, usuario);
+        }
 
-    entrarModoCrear();
-    pintarUsuarios();
+        entrarModoCrear();
+        await pintarUsuarios();
+    } catch (error) {
+        estadoError.hidden = false;
+        estadoError.textContent = `No se pudo guardar el usuario: ${error.message}`;
+        console.error(error);
+    } finally {
+        estadoGuardando.hidden = true;
+    }
 });
 
 function crearBoton(texto, accion, id, clase) {
@@ -171,8 +199,8 @@ function crearBoton(texto, accion, id, clase) {
     return boton;
 }
 
-function pintarUsuarios() {
-    const usuarios = obtenerTodos(COLECCION);
+async function pintarUsuarios() {
+    const usuarios = await obtenerTodos(COLECCION);
 
     listaUsuarios.replaceChildren();
     sinUsuarios.hidden = usuarios.length > 0;
@@ -205,14 +233,20 @@ function pintarUsuarios() {
     });
 }
 
-listaUsuarios.addEventListener("click", (evento) => {
+listaUsuarios.addEventListener("click", async (evento) => {
     const boton = evento.target.closest("button[data-accion]");
     if (boton === null) {
         return;
     }
 
     const id = Number(boton.dataset.id);
-    const usuario = obtenerPorId(COLECCION, id);
+    let usuario;
+    try {
+        usuario = await obtenerPorId(COLECCION, id);
+    } catch (error) {
+        console.error(error);
+        return;
+    }
     if (usuario === null) {
         return;
     }
@@ -226,17 +260,27 @@ listaUsuarios.addEventListener("click", (evento) => {
     }
 });
 
-btnConfirmarBorrar.addEventListener("click", () => {
-    if (idABorrar !== null) {
-        borrar(COLECCION, idABorrar);
+btnConfirmarBorrar.addEventListener("click", async () => {
+    estadoGuardando.hidden = false;
+    estadoError.hidden = true;
 
-        if (idEditando === idABorrar) {
-            entrarModoCrear();
+    if (idABorrar !== null) {
+        try {
+            await borrar(COLECCION, idABorrar);
+
+            if (idEditando === idABorrar) {
+                entrarModoCrear();
+            }
+            idABorrar = null;
+        } catch (error) {
+            estadoError.hidden = false;
+            estadoError.textContent = `No se pudo borrar el usuario: ${error.message}`;
+            console.error(error);
         }
-        idABorrar = null;
     }
     dialogoBorrar.close();
-    pintarUsuarios();
+    await pintarUsuarios();
+    estadoGuardando.hidden = true;
 });
 
 btnCancelarBorrar.addEventListener("click", () => {

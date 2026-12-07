@@ -32,55 +32,14 @@
         <main>
             <h2 class="subtitulo">Subastas Activas</h2>
 
-            <ul class="listaPagina">
-                <li class="filaSubasta">
-                    <img src="assets/img/PantalonesImagen.jpg" alt="Pantalón Rock Revival" width="75" height="75">
-                    <section class="filaInfo">
-                        <p class="filaNombre">Rock Revival Broken Road...</p>
-                        <p class="filaVendedor">_gon.prz_</p>
-                        <p class="filaPuja">125€</p>
-                    </section>
-                    <button type="button" class="btnGestion">Pujar</button>
-                </li>
-                <li class="filaSubasta">
-                    <img src="assets/img/PantalonesImagen.jpg" alt="Pantalón Rock Revival" width="75" height="75">
-                    <section class="filaInfo">
-                        <p class="filaNombre">Rock Revival Broken Road...</p>
-                        <p class="filaVendedor">_gon.prz_</p>
-                        <p class="filaPuja">125€</p>
-                    </section>
-                    <button type="button" class="btnGestion">Pujar</button>
-                </li>
-                <li class="filaSubasta">
-                    <img src="assets/img/PantalonesImagen.jpg" alt="Pantalón Rock Revival" width="75" height="75">
-                    <section class="filaInfo">
-                        <p class="filaNombre">Rock Revival Broken Road...</p>
-                        <p class="filaVendedor">_gon.prz_</p>
-                        <p class="filaPuja">125€</p>
-                    </section>
-                    <button type="button" class="btnGestion">Pujar</button>
-                </li>
-                <li class="filaSubasta">
-                    <img src="assets/img/PantalonesImagen.jpg" alt="Pantalón Rock Revival" width="75" height="75">
-                    <section class="filaInfo">
-                        <p class="filaNombre">Rock Revival Broken Road...</p>
-                        <p class="filaVendedor">_gon.prz_</p>
-                        <p class="filaPuja">125€</p>
-                    </section>
-                    <button type="button" class="btnGestion">Pujar</button>
-                </li>
-                <li class="filaSubasta">
-                    <img src="assets/img/PantalonesImagen.jpg" alt="Pantalón Rock Revival" width="75" height="75">
-                    <section class="filaInfo">
-                        <p class="filaNombre">Rock Revival Broken Road...</p>
-                        <p class="filaVendedor">_gon.prz_</p>
-                        <p class="filaPuja">125€</p>
-                    </section>
-                    <button type="button" class="btnGestion">Pujar</button>
-                </li>
-            </ul>
+            <label class="buscador">
+                <span class="soloLectores">Buscar Subastas...</span>
+                <input type="search" id="buscador" placeholder="Buscar Subastas...">
+            </label>
 
-            <button type="button" class="btnMas">Mostrar Más</button>
+            <ul class="listaPagina" id="listaPrincipal">
+                
+            </ul>
         </main>
 
             <footer>
@@ -131,5 +90,6 @@
                 </ul>
             </nav>
         </footer>
+        <script type="module" src="js/subastas.js"></script>
     </body>
 </html>
