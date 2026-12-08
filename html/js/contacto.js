@@ -1,5 +1,6 @@
 import { obtenerTodos, obtenerPorId, crear, borrar } from "./almacen.js";
 import { validarNombre, validarEmail, validarTelefono, validarMotivo, validarMensaje } from "./validacion.js";
+import { renderSesion, haySesion } from "./sesion.js";
 
 const COLECCION = "mensajes";
 
@@ -45,7 +46,6 @@ const reglas = {
     )
 };
 
-// Elementos de estado visibles
 const estadoEnviando = document.createElement("p");
 estadoEnviando.id = "estadoEnviando";
 estadoEnviando.className = "estadoCargando";
@@ -130,6 +130,13 @@ function limpiarFormulario() {
 
 formularios.addEventListener("submit", async (evento) => {
     evento.preventDefault();
+
+    if (!haySesion()) {
+        estadoEnviando.hidden = true;
+        estadoError.hidden = false;
+        estadoError.textContent = "Debes iniciar sesión para enviar mensajes.";
+        return;
+    }
 
     estadoEnviando.hidden = false;
     estadoError.hidden = true;
@@ -256,6 +263,14 @@ btnConfirmarBorrar.addEventListener("click", async () => {
     estadoEnviando.hidden = false;
     estadoError.hidden = true;
 
+    if (!haySesion()) {
+        estadoEnviando.hidden = true;
+        estadoError.hidden = false;
+        estadoError.textContent = "Debes iniciar sesión para borrar mensajes.";
+        dialogoBorrar.close();
+        return;
+    }
+
     if (idABorrar !== null) {
         try {
             await borrar(COLECCION, idABorrar);
@@ -278,3 +293,4 @@ btnCancelarBorrar.addEventListener("click", () => {
 
 actualizarContador();
 pintarMensaje();
+renderSesion();

@@ -27,6 +27,7 @@
                     </svg>
                 </a>
             </nav>
+            <div id="zona-sesion"></div>
         </header>
         
         <main>
@@ -36,6 +37,22 @@
                 <span class="soloLectores">Buscar Subastas...</span>
                 <input type="search" id="buscador" placeholder="Buscar Subastas...">
             </label>
+
+            <div class="filtros-subastas">
+                <select id="filtro" name="filtro">
+                    <option value="" disabled selected>Selecciona un filtro</option>ç
+                    <option value="marca">Marca</option>
+                    <option value="puja">Rango de puja</option>
+                </select>
+
+                <select id="ordenacion" name="ordenacion">
+                    <option value="" disabled selected>Selecciona una ordenacion</option>
+                    <option value="pujaAscendente" data-filtro="puja">Puja Ascendente</option>
+                    <option value="pujaDescendente" data-filtro="puja">Puja Descendente</option>
+                    <option value="marcaAscendente" data-filtro="marca">Marca A-Z</option>
+                    <option value="marcaDescendente" data-filtro="marca">Marca Z-A</option>
+                </select>
+            </div>
 
             <ul class="listaPagina" id="listaPrincipal">
                 
@@ -91,5 +108,6 @@
             </nav>
         </footer>
         <script type="module" src="js/subastas.js"></script>
+        <script type="module" src="js/sesion.js"></script>
     </body>
 </html>

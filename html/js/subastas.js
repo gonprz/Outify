@@ -1,12 +1,12 @@
-import { obtenerTodos, cargarTexto } from "./almacen.js";
+import { obtenerTodos } from "./almacen.js";
 import { pintarSubastas, crearResumen } from "./ui.js";
-
-const PUJA_MAX = 100;
-const PUJA_MIN = 0;
+import { renderSesion } from "./sesion.js";
 
 const listaPrincipal = document.getElementById("listaPrincipal");
+const buscador = document.getElementById("buscador");
+const filtro = document.getElementById("filtro");
+const ordenacion = document.getElementById("ordenacion");
 
-// Elementos de estado creados dinámicamente
 const estadoCargando = document.createElement("p");
 estadoCargando.id = "estadoCargando";
 estadoCargando.textContent = "Cargando subastas…";
@@ -21,34 +21,90 @@ estadoVacio.id = "estadoVacio";
 estadoVacio.className = "textoVacio";
 estadoVacio.hidden = true;
 
-// Contenedor del texto de ayuda cargado desde fichero
-const contenedorAyuda = document.createElement("div");
-contenedorAyuda.id = "contenedorAyuda";
-contenedorAyuda.className = "ayudaTexto";
+listaPrincipal.before(estadoCargando, estadoError, estadoVacio);
 
-listaPrincipal.before(estadoCargando, estadoError, estadoVacio, contenedorAyuda);
+let usuarios = [];
 
-async function inicializar() {
+function actualizarOpcionesOrdenacion() {
+    const filtroSeleccionado = filtro.value;
+    const opciones = ordenacion.querySelectorAll("option");
+    let hayOpcionSeleccionable = false;
+
+    opciones.forEach((opcion) => {
+        if (opcion.value === "") {
+            opcion.hidden = false;
+            opcion.disabled = false;
+            hayOpcionSeleccionable = true;
+            return;
+        }
+
+        const filtroOpcion = opcion.dataset.filtro;
+
+        if (filtroSeleccionado === "" || filtroOpcion === filtroSeleccionado) {
+            opcion.hidden = false;
+            opcion.disabled = false;
+            hayOpcionSeleccionable = true;
+        } else {
+            opcion.hidden = true;
+            opcion.disabled = true;
+        }
+    });
+
+    const opcionSeleccionada = ordenacion.options[ordenacion.selectedIndex];
+    if (opcionSeleccionada && opcionSeleccionada.hidden) {
+        ordenacion.value = "";
+    }
+
+    ordenacion.disabled = filtroSeleccionado === "";
+}
+
+function obtenerParametros() {
+    const parametros = {};
+
+    const texto = buscador.value.trim();
+    if (texto !== "") {
+        parametros.q = texto;
+    }
+
+    const filtroSeleccionado = filtro.value;
+    const ordenSeleccionado = ordenacion.value;
+
+    if (filtroSeleccionado === "marca" && ordenSeleccionado) {
+        parametros._sort = "marca";
+        parametros._order = ordenSeleccionado === "marcaAscendente" ? "asc" : "desc";
+    } else if (filtroSeleccionado === "puja" && ordenSeleccionado) {
+        parametros._sort = "pujaActual";
+        parametros._order = ordenSeleccionado === "pujaAscendente" ? "asc" : "desc";
+    }
+
+    return parametros;
+}
+
+async function cargarSubastas() {
     try {
-        const [usuarios, subastas, textoAyuda] = await Promise.all([
+        estadoCargando.hidden = false;
+        estadoError.hidden = true;
+        estadoVacio.hidden = true;
+        listaPrincipal.replaceChildren();
+
+        const parametros = obtenerParametros();
+
+        const [usuariosCargados, subastas] = await Promise.all([
             obtenerTodos("usuarios"),
-            obtenerTodos("subastas"),
-            cargarTexto("ayuda.txt")
+            obtenerTodos("subastas", parametros)
         ]);
 
+        usuarios = usuariosCargados;
+
         estadoCargando.hidden = true;
-        contenedorAyuda.textContent = textoAyuda;
 
-        const filtradas = subastas.filter((s) => s.pujaActual >= PUJA_MIN && s.pujaActual <= PUJA_MAX);
-
-        if (filtradas.length === 0) {
+        if (subastas.length === 0) {
             estadoVacio.hidden = false;
             estadoVacio.textContent = "No hay subastas que coincidan con los criterios.";
-            listaPrincipal.replaceChildren();
         } else {
             estadoVacio.hidden = true;
-            pintarSubastas(filtradas, usuarios, listaPrincipal);
-            listaPrincipal.before(crearResumen(filtradas, subastas));
+            pintarSubastas(subastas, usuarios, listaPrincipal);
+            listaPrincipal.before(crearResumen(subastas, subastas));
         }
     } catch (error) {
         estadoCargando.hidden = true;
@@ -58,4 +114,16 @@ async function inicializar() {
     }
 }
 
-inicializar();
+buscador.addEventListener("input", cargarSubastas);
+
+filtro.addEventListener("change", () => {
+    actualizarOpcionesOrdenacion();
+    cargarSubastas();
+});
+
+ordenacion.addEventListener("change", cargarSubastas);
+
+actualizarOpcionesOrdenacion();
+
+cargarSubastas();
+renderSesion();

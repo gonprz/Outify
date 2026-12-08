@@ -1,5 +1,6 @@
 import { obtenerTodos, obtenerPorId, crear, actualizar, borrar } from "./almacen.js";
 import { validarNombre, validarEmail, validarPassword, validarRepetirPassword, validarFechaDeNacimiento, validarCondiciones } from "./validacion.js";
+import { renderSesion, haySesion } from "./sesion.js";
 
 const COLECCION = "usuarios";
 
@@ -44,7 +45,6 @@ const reglas = {
     condiciones: () => validarCondiciones(campos.condiciones.checked)
 };
 
-// Elementos de estado visibles
 const estadoGuardando = document.createElement("p");
 estadoGuardando.id = "estadoGuardando";
 estadoGuardando.className = "estadoCargando";
@@ -150,6 +150,13 @@ btnCancelar.addEventListener("click", entrarModoCrear);
 
 formulario.addEventListener("submit", async (evento) => {
     evento.preventDefault();
+
+    if (!haySesion()) {
+        estadoGuardando.hidden = true;
+        estadoError.hidden = false;
+        estadoError.textContent = "Debes iniciar sesión para registrar o editar usuarios.";
+        return;
+    }
 
     estadoGuardando.hidden = false;
     estadoError.hidden = true;
@@ -264,6 +271,14 @@ btnConfirmarBorrar.addEventListener("click", async () => {
     estadoGuardando.hidden = false;
     estadoError.hidden = true;
 
+    if (!haySesion()) {
+        estadoGuardando.hidden = true;
+        estadoError.hidden = false;
+        estadoError.textContent = "Debes iniciar sesión para borrar usuarios.";
+        dialogoBorrar.close();
+        return;
+    }
+
     if (idABorrar !== null) {
         try {
             await borrar(COLECCION, idABorrar);
@@ -289,3 +304,4 @@ btnCancelarBorrar.addEventListener("click", () => {
 });
 
 pintarUsuarios();
+renderSesion();

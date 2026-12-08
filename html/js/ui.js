@@ -40,6 +40,10 @@ export function crearFila(subasta, nombreVendedor){
     nombre.classList.add("filaNombre");
     nombre.textContent = subasta.nombre;
 
+    const marca = document.createElement("p");
+    marca.classList.add("filaMarca");
+    marca.textContent = subasta.marca;
+
     const vendedorTexto = document.createElement("p");
     vendedorTexto.classList.add("filaVendedor");
     vendedorTexto.textContent = nombreVendedor;
@@ -53,7 +57,7 @@ export function crearFila(subasta, nombreVendedor){
     boton.classList.add("btnGestion");
     boton.textContent = "Pujar";
 
-    info.append(nombre, vendedorTexto, puja);
+    info.append(nombre, marca, vendedorTexto, puja);
     li.append(info, boton);
     
     return li;

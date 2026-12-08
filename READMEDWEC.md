@@ -17,6 +17,9 @@ Este proyecto usa módulos de JavaScript, así que para que todo funcione como d
 | 9 | Formulario de contacto | Consulta con motivo propio de Outify, teléfono opcional, validación entre campos y contador de caracteres | Hecho |
 | 10 | Mensajes enviados | Lista de mensajes de contacto guardados, con botón de borrar | Hecho |
 | 11 | Cookie del contacto | Recordar nombre y correo del último envío con fecha de caducidad | Pendiente |
+| 12 | Datos asíncronos con json-server | Sustituir datos.js y localStorage por db.json y almacen.js con fetch contra json-server | Hecho |
+| 13 | Búsqueda, filtro y ordenación | Buscador de texto, filtro y ordenación en el servidor mediante parámetros URL en obtenerTodos | Hecho |
+| 14 | Inicio de sesión simulado | Formulario de acceso con sessionStorage, zona de sesión en cabeceras y bloqueo de acciones sin sesión | Hecho |
 
 ## Mapa de pantallas
 
@@ -131,3 +134,135 @@ Los límites marcados como "HTML" se leen del propio campo.
 - **Entender qué pedía la práctica.** Me costó mucho entender bien qué se pedía en cada punto y cómo se relacionaban entre sí las partes (la capa de datos, la validación y los dos formularios).
 - **Guardar los datos con localStorage.** No sabía cómo hacerlo. No sabía cómo guardar y leer datos en el navegador ni cómo organizarlos para que siguieran ahí al recargar la página.
 - **La estructura de la validación.** Me costó ver cómo montar un solo archivo de validación que sirviera a los dos formularios y que cada formulario tuviera su propio archivo que lo use. Al principio pensaba en un archivo de validación por formulario.
+
+## Hito 3: datos asíncronos y sesión simulada
+
+### Qué se ha hecho
+
+- **db.json**: fichero en la raíz con las colecciones `usuarios`, `subastas` y `mensajes`. json-server lo sirve en `http://localhost:3000` y crea las rutas automáticamente (`GET /usuarios`, `POST /subastas`, etc.).
+- **almacen.js reescrito**: las cinco funciones (`obtenerTodos`, `obtenerPorId`, `crear`, `actualizar`, `borrar`) usan ahora `fetch` con `async/await` contra la API en lugar de `localStorage`. También se añadió `cargarTexto` para leer ficheros de texto plano con `response.text()`.
+- **datos.js eliminado**: ya no se importa desde ningún módulo. `main.js` y `subastas.js` cargan los datos de forma asíncrona al iniciar.
+- **registro.js y contacto.js adaptados**: todas las operaciones de datos son `async` con `try/catch`. Se añaden estados visibles de "cargando", error y lista vacía en pantalla (sin `alert`).
+- **Búsqueda, filtro y ordenación**: en `subastas.js` hay un buscador de texto y dos selects vinculados (filtro y ordenación). Los criterios viajan en la URL mediante `URLSearchParams` (`q`, `_sort`, `_order`) y se resuelven en el servidor.
+- **Inicio de sesión simulado**: `html/login.html`, `html/js/login.js` y `html/js/sesion.js`. El usuario se guarda en `sessionStorage`. Su nombre aparece en la cabecera con un botón de "Cerrar sesión". Sin sesión, no se pueden crear ni borrar usuarios ni mensajes.
+- **Configuración**: se añadió el script `"api": "json-server --watch db.json"` a `package.json`, se creó `.vscode/settings.json` para ignorar `db.json` en Live Server y se documentó el arranque en el README.
+
+### Ventajas e inconvenientes de los datos asíncronos
+
+**Ventajas:**
+- Los datos no están "duros" en el código: se pueden modificar en `db.json` sin tocar JavaScript y se ven al recargar.
+- Varios usuarios (o pestañas) ven los mismos datos porque viven en el servidor, no solo en la memoria de una página.
+- Se puede usar json-server para simular una API real sin montar un backend completo.
+
+**Inconvenientes:**
+- Todo es más lento: cada lectura o escritura espera la respuesta del servidor. Si json-server no está arrancado, la app no muestra nada.
+- Hay que manejar errores de red (404, 500, servidor caído) que antes no existían con localStorage.
+- El código se vuelve asíncrono: todas las funciones que acceden a datos deben ser `async` y quien las llama debe usar `await` o `.then()`.
+
+**Qué tuve que cambiar en la app:**
+Todas las funciones de `almacen.js` pasan a ser `async` y devuelven promesas. En `main.js`, `subastas.js`, `registro.js` y `contacto.js` cada llamada a `obtenerTodos`, `crear`, `actualizar` o `borrar` va dentro de una función `async` con `try/catch`, y se añaden mensajes de estado en pantalla para que el usuario sepa cuándo se está cargando o si falló algo.
+
+### Por qué fetch con async/await y no otras opciones
+
+Elegí `fetch` con `async/await` porque es la forma más limpia y moderna de escribir código asíncrono en JavaScript. Se lee como si fuera síncrono y evita el "infierno de los callbacks" o el encadenamiento largo de `.then()`.
+
+**Alternativa descartada: XMLHttpRequest**
+Está obsoleta, es más verbosa y requiere manejar estados manualmente (`onreadystatechange`, `readyState`, `status`).
+
+**Alternativa descartada: fetch con .then()**
+Funciona, pero encadenar varios `.then()` para hacer varias peticiones seguidas vuelve el código difícil de leer.
+
+Ejemplo de cómo queda con `async/await` (de `html/js/almacen.js`):
+
+```js
+export async function crear(coleccion, dato) {
+  const opciones = {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(dato)
+  };
+  return request(coleccion, undefined, opciones);
+}
+```
+
+Y la función interna `request` que comprueba `response.ok` y lanza el error si algo falla:
+
+```js
+async function request(coleccion, id, opciones) {
+  const url = id !== undefined
+    ? `${URL_API}/${coleccion}/${id}`
+    : `${URL_API}/${coleccion}`;
+
+  const respuesta = await fetch(url, opciones);
+  if (!respuesta.ok) {
+    throw new Error(`Error ${respuesta.status} en ${coleccion}`);
+  }
+
+  if (opciones.method === 'DELETE') {
+    return true;
+  }
+
+  return respuesta.json();
+}
+```
+
+### Qué protege y qué no el inicio de sesión simulado
+
+**Qué protege:**
+- Oculta los botones de crear/editar/borrar si no hay sesión iniciada (el usuario ve que no puede hacer esas acciones).
+- Guarda el nombre del usuario en `sessionStorage` para mostrarlo en la cabecera sin recargar la página.
+- Valida que el nombre y el correo coincidan con un registro existente en el servidor antes de dejar entrar.
+
+**Qué NO protege:**
+- Ocultar un botón no impide nada: cualquiera puede abrir la consola del navegador y hacer una petición `POST` o `DELETE` directamente a `http://localhost:3000/usuarios` o `/mensajes` sin necesidad de sesión.
+- `sessionStorage` se borra al cerrar la pestaña, no es un sistema de autenticación real.
+
+**Qué haría falta en una app real:**
+- Un servidor real que valide contraseñas (que nunca se envían en texto plano, sino hashadas).
+- Tokens de autenticación (por ejemplo, JWT) enviados en cada petición para verificar quién es el usuario.
+- Validación en el servidor de que el usuario tiene permiso para editar o borrar un recurso concreto (no confiar solo en el frontend).
+- HTTPS para que los datos viajen cifrados.
+
+### Petición real de la app vs fichero de texto
+
+**Petición a la API (datos de la app):**
+
+Al buscar subastas, por ejemplo, la app hace esto:
+
+```js
+obtenerTodos("subastas", { q: "zapatos", _sort: "pujaActual", _order: "desc" })
+```
+
+Esto genera una petición GET a:
+
+```
+GET http://localhost:3000/subastas?q=zapatos&_sort=pujaActual&_order=desc
+```
+
+- **Qué va en la URL:** los parámetros de búsqueda, filtro y ordenación (`q`, `_sort`, `_order`).
+- **Qué va en el cuerpo:** nada (es una GET, no lleva body).
+- **Formato de la respuesta:** JSON con un array de subastas, por ejemplo:
+  ```json
+  [
+    { "id": 1, "nombre": "Rock Revival Broken Road", "marca": "Jaded London", "pujaActual": 125, "idVendedor": 1 },
+    { "id": 7, "nombre": "Quad sole megalace mule", "marca": "Rick Owens", "pujaActual": 300, "idVendedor": 7 }
+  ]
+  ```
+
+**Petición al fichero de texto (ayuda.txt):**
+
+```js
+cargarTexto("ayuda.txt")
+```
+
+Esto hace una petición GET a:
+
+```
+GET ayuda.txt
+```
+
+- **Qué va en la URL:** solo la ruta del fichero.
+- **Qué va en el cuerpo:** nada.
+- **Formato de la respuesta:** texto plano (`response.text()`), no JSON. Contiene el texto de ayuda de la aplicación.
+
+En resumen: la API devuelve JSON estructurado que la app usa para pintar listas y tarjetas; el fichero de texto devuelve un string plano que se muestra tal cual en un `<div>`.

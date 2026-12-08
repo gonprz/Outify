@@ -1,5 +1,6 @@
 import { obtenerTodos, obtenerPorId } from "./almacen.js";
 import { pintarLista, pintarTarjeta } from "./ui.js";
+import { renderSesion, haySesion } from "./sesion.js";
 
 const ID_USUARIO_PERFIL = 1;
 
@@ -20,8 +21,17 @@ async function cargarSubastas() {
 }
 
 cargarSubastas();
+renderSesion();
+
+if (!haySesion()) {
+    btnGestion.disabled = true;
+    btnGestion.title = "Inicia sesión para gestionar tus subastas";
+}
 
 btnGestion.addEventListener("click", () => {
+    if (!haySesion()) {
+        return;
+    }
     const misSubastas = subastas.filter((subasta) => subasta.idVendedor === ID_USUARIO_PERFIL);
     pintarLista(misSubastas, listaSubastas);
     ventanaLista.showModal();

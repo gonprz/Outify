@@ -523,3 +523,64 @@ button:focus-visible {
     overflow: hidden;
     clip-path: inset(50%);
 }
+
+/* Estilos filtros subastas */
+.filtros-subastas {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding: 0 24px;
+    margin-top: 8px;
+    margin-bottom: 16px;
+}
+
+#filtro,
+#ordenacion {
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: 13px;
+    color: #2F2D2E;
+    background-color: #FFFFFF;
+    border: 1px solid #85877C;
+    border-radius: 14px;
+    padding: 7px 12px;
+    box-sizing: border-box;
+    min-width: 120px;
+    cursor: pointer;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='%232F2D2E' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+}
+
+#filtro:focus-visible,
+#ordenacion:focus-visible {
+    outline: 2px solid #0582CA;
+    outline-offset: 2px;
+}
+
+/* Zona de sesion en cabecera */
+#zona-sesion {
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: 14px;
+    color: #2F2D2E;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: auto;
+}
+
+.btnCerrarSesion {
+    background: none;
+    border: 1px solid #2F2D2E;
+    color: #2F2D2E;
+    border-radius: 14px;
+    padding: 6px 12px;
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.btnCerrarSesion:hover {
+    background-color: #2F2D2E;
+    color: #FFFFFF;
+}
