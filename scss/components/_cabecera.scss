@@ -159,6 +159,7 @@
 }
 
 .logo__icono {
+    vertical-align: middle;
     width: var(--size-32);
     height: var(--size-32);
 }
@@ -201,6 +202,7 @@
         color: var(--color-text-icons);
     }
     .logo__icono--escritorio {
+        vertical-align: middle;
         width: var(--size-32);
         height: var(--size-32);
     }
