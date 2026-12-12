@@ -1,0 +1,24 @@
+.fondo-marca::before {
+    content: "";
+    position: fixed;
+    top: 30vh;
+    left: -68vw;
+    width: 136vw;
+    aspect-ratio: 1;
+    z-index: -1;
+    pointer-events: none;
+    background-color: var(--color-buttons);
+    opacity: var(--opacity-watermark);
+    mask: var(--icon-ban) center / contain no-repeat;
+}
+
+@include from($bp-lg) {
+    .fondo-marca::before {
+        position: static;
+        grid-area: principal;
+        width: auto;
+        aspect-ratio: auto;
+        margin: var(--space-32);
+        opacity: var(--opacity-watermark-desktop);
+    }
+}

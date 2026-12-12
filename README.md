@@ -36,7 +36,7 @@ Tener instalado [Node.js](https://nodejs.org/).
    - `/mensajes`
 
 3. Abrir la web en otra terminal o con Live Server:
-   - Abre cualquiera de los archivos `.html` de la carpeta `html/` (por ejemplo `html/subastas.html`) en el navegador.
+   - Abre cualquiera de los archivos `.html` de la raíz del proyecto (por ejemplo `subastas.html`) en el navegador.
    - Si usas Live Server en VS Code, el archivo `db.json` está ignorado en los recargados automáticos (ver `.vscode/settings.json`).
 
 ### Estructura de datos (`db.json`)

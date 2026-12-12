@@ -82,6 +82,9 @@
   --line-height-stat: 4;
   --opacity-secondary: 0.7;
   --opacity-backdrop: 0.5;
+  --opacity-watermark: 0.18;
+  --opacity-watermark-desktop: 0.12;
+  --icon-ban: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='none' stroke='%23000' stroke-width='9' d='M50 8a42 42 0 1 1 0 84a42 42 0 1 1 0-84M20 20l60 60'/%3E%3C/svg%3E");
   --radius-round: 50%;
   --z-header: 10;
   --z-menu: 100;
@@ -283,6 +286,30 @@ textarea:disabled {
   .principal__bloque--formulario {
     max-width: var(--size-480);
     margin: 0 auto var(--space-32) auto;
+  }
+}
+.fondo-marca::before {
+  content: "";
+  position: fixed;
+  top: 30vh;
+  left: -68vw;
+  width: 136vw;
+  aspect-ratio: 1;
+  z-index: -1;
+  pointer-events: none;
+  background-color: var(--color-buttons);
+  opacity: var(--opacity-watermark);
+  mask: var(--icon-ban) center/contain no-repeat;
+}
+
+@media (min-width: 64rem) {
+  .fondo-marca::before {
+    position: static;
+    grid-area: principal;
+    width: auto;
+    aspect-ratio: auto;
+    margin: var(--space-32);
+    opacity: var(--opacity-watermark-desktop);
   }
 }
 .boton {
@@ -1457,7 +1484,6 @@ textarea:disabled {
 }
 
 .publicacion {
-  background-color: var(--color-background-buttonText);
   border-radius: var(--radius-16);
   margin: 0 var(--space-24) var(--space-16) var(--space-24);
   overflow: hidden;

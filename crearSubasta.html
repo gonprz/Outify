@@ -3,16 +3,16 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Outify - Contacto</title>
+        <title>Outify</title>
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://gstatic.com" crossorigin>
         <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
         <link rel="stylesheet" href="css/main.css">
     </head>
 
-    <body class="vista vista--formulario">
-        <header class="cabecera cabecera--marca cabecera--escritorio">
-            <p class="logo solo-escritorio">
+    <body class="vista vista--crear vista--subasta fondo-marca">
+<header class="cabecera cabecera--marca cabecera--escritorio">
+    <p class="logo solo-escritorio">
                 <span class="logo__texto">
                     <a href="index.html" class="logo__enlace">
                         <img class="logo__icono--escritorio" src="assets/img/LogoProvisionalOutify.png" alt="logoOutify" width="48px" height="48px" align="absmiddle">
@@ -41,98 +41,59 @@
                     </g>
                 </svg>
             </nav>
-            <nav class="cabecera__nav oculto-escritorio" aria-label="Cabecera">
-                <a class="cabecera__enlace" href="perfil.html" aria-label="Volver al perfil">
-                    <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" viewBox="0 0 24 24">
-                        <path d="M0 0h24v24H0z" fill="none" />
-                        <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M10 18L4 12L10 6M4 12H14.5M20 12H17.5" />
-                    </svg>
-                </a>
-                <h1 class="cabecera__titulo">Contacto</h1>
-                <span class="cabecera__hueco" aria-hidden="true"></span>
-            </nav>
-            <p class="sesion oculto-escritorio" id="zona-sesion"></p>
+        <nav class="cabecera__nav oculto-escritorio" aria-label="Cabecera">
+        <a class="cabecera__enlace" href="subastas.html" aria-label="Volver">
+            <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" viewBox="0 0 24 24">
+                <path d="M0 0h24v24H0z" fill="none" />
+                <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M10 18L4 12L10 6M4 12H14.5M20 12H17.5" />
+            </svg>
+        </a>
+        <h1 class="cabecera__titulo">Crear Subasta</h1>
+        <button type="button" class="boton boton--confirmar boton--guardar">Confirmar</button>
+    </nav>
+    <p class="sesion sesion--marca oculto-escritorio" id="zona-sesion"></p>
+</header>
+
+        <main class="principal principal--crear">
+        <header class="editor__cabecera solo-escritorio principal__bloque--crear">
+            <h2 class="principal__titulo">Crear Subasta</h2>
+            <button type="button" class="boton boton--confirmar">Confirmar</button>
         </header>
 
-        <main class="principal principal--formulario">
-            <section class="principal__bloque--formulario" aria-labelledby="tituloFormulario">
-                <h2 class="subtitulo" id="tituloFormulario">Enviar consulta</h2>
+        <figure class="foto-prenda foto-prenda--crear principal__bloque--crear">
+            <img class="foto-prenda__imagen" src="assets/img/camisetaPlaceholder.jpg" alt="Prenda en subasta">
+        </figure>
 
-                <form id="formContacto" class="formulario" novalidate>
-                    <p class="campo">
-                        <label class="campo__rotulo" for="nombre">Nombre</label>
-                        <input class="campo__control" type="text" id="nombre" name="nombre" required minlength="2" maxlength="40"
-                               autocomplete="name" aria-describedby="error-nombre">
-                        <span class="aviso aviso--error" id="error-nombre"></span>
-                    </p>
+        <fieldset class="editor editor--crear editor--subasta principal__bloque--crear" aria-label="Datos de la subasta">
+            <p class="campo campo--subrayado campo--compacto">
+                <label class="campo__etiqueta campo__rotulo campo__etiqueta--oculta">Nombre de prenda</label>
+                <input class="campo__control campo__linea campo__linea--subasta" type="text" name="nombrePrenda" aria-label="Nombre de la prenda" placeholder="Nombre de la prenda">
+            </p>
 
-                    <p class="campo">
-                        <label class="campo__rotulo" for="correo">Correo electrónico</label>
-                        <input class="campo__control" type="email" id="correo" name="correo" required
-                               autocomplete="email" aria-describedby="error-correo">
-                        <span class="aviso aviso--error" id="error-correo"></span>
-                    </p>
+            <p class="campo campo--subrayado campo--compacto">
+                <label class="campo__etiqueta campo__rotulo campo__etiqueta--oculta">Estado de la prenda</label>
+                <input class="campo__control campo__linea campo__linea--subasta" type="text" name="estadoPrenda" aria-label="Estado de la prenda" placeholder="Estado de la prenda">
+            </p>
 
-                    <p class="campo">
-                        <label class="campo__rotulo" for="telefono">Teléfono (opcional)</label>
-                        <input class="campo__control" type="tel" id="telefono" name="telefono"
-                               autocomplete="tel" aria-describedby="ayuda-telefono error-telefono">
-                        <span class="campo__ayuda" id="ayuda-telefono">Obligatorio si marcas que prefieres que te llamemos.</span>
-                        <span class="aviso aviso--error" id="error-telefono"></span>
-                    </p>
-
-                    <p class="campo campo--casilla">
-                        <input class="campo__control campo__check" type="checkbox" id="prefieroLlamada" name="prefieroLlamada">
-                        <label class="campo__rotulo" for="prefieroLlamada">Prefiero que me llaméis</label>
-                    </p>
-
-                    <p class="campo">
-                        <label class="campo__rotulo" for="motivo">Motivo de contacto</label>
-                        <select class="campo__control" id="motivo" name="motivo" required aria-describedby="error-motivo">
-                            <option value="">Selecciona un motivo</option>
-                            <option value="incidencia-subasta">Incidencia con una subasta o puja</option>
-                            <option value="estado-envio">Consulta sobre envío o entrega de prenda</option>
-                            <option value="autenticidad">Verificar autenticidad de un artículo</option>
-                            <option value="problema-cuenta">Problema con mi cuenta o perfil</option>
-                            <option value="sugerencia">Sugerencia para Outify</option>
-                        </select>
-                        <span class="aviso aviso--error" id="error-motivo"></span>
-                    </p>
-
-                    <p class="campo">
-                        <label class="campo__rotulo" for="mensaje">Mensaje</label>
-                        <textarea class="campo__control" id="mensaje" name="mensaje" rows="5" required minlength="20" maxlength="500"
-                                  aria-describedby="contador-mensaje error-mensaje"></textarea>
-                        <span class="campo__ayuda" id="contador-mensaje">0 / 500 caracteres (mínimo 20)</span>
-                        <span class="aviso aviso--error" id="error-mensaje"></span>
-                    </p>
-
-                    <p class="formulario__acciones">
-                        <button type="submit" class="boton boton--primario" id="btnEnviar">Enviar mensaje</button>
-                    </p>
-                    <p class="campo__ayuda" id="estadoEnvio" role="status"></p>
-                </form>
-            </section>
-
-            <hr class="separador">
-
-            <section class="principal__bloque--formulario" aria-labelledby="tituloMensajes">
-                <h2 class="subtitulo" id="tituloMensajes">Mensajes enviados</h2>
-                <p class="campo__ayuda aviso aviso--vacio" id="sinMensajes">Todavía no has enviado ningún mensaje.</p>
-                <ul class="lista" id="listaMensajes"></ul>
-            </section>
+            <fieldset class="precios precios--subasta" aria-label="Precios">
+                <p class="campo campo--subrayado campo--medio campo--compacto campo--medio-subasta">
+                    <label class="campo__etiqueta campo__rotulo campo__etiqueta--precio">Precio Inicial</label>
+                    <input class="campo__control campo__linea campo__linea--precio" type="number" name="precioInicial" aria-label="Precio inicial" placeholder="Añade precio inicial...">
+                </p>
+                <p class="campo campo--subrayado campo--medio campo--compacto campo--medio-subasta">
+                    <label class="campo__etiqueta campo__rotulo campo__etiqueta--precio">Venta Automática</label>
+                    <input class="campo__control campo__linea campo__linea--precio" type="number" name="ventaAutomatica" aria-label="Venta automática" placeholder="Añade precio final...">
+                </p>
+            </fieldset>
+        </fieldset>
         </main>
 
-        <dialog id="dialogoBorrar" aria-labelledby="tituloDialogoBorrar">
-            <h3 id="tituloDialogoBorrar">Borrar mensaje</h3>
-            <p id="textoDialogoBorrar"></p>
-            <p class="formulario__acciones">
-                <button type="button" class="boton boton--peligro" id="btnConfirmarBorrar">Borrar</button>
-                <button type="button" class="boton boton--secundario" id="btnCancelarBorrar">Cancelar</button>
-            </p>
-        </dialog>
+        <aside class="destacadas" aria-labelledby="tituloDestacadas">
+            <h2 class="destacadas__titulo principal__titulo" id="tituloDestacadas">Subastas Destacadas</h2>
+            <ul class="lista lista--destacadas" id="listaDestacadas"></ul>
+        </aside>
 
-            <nav class="menu menu--lateral" aria-label="Menú principal">
+        <nav class="menu menu--lateral" aria-label="Menú principal">
                 <ul class="menu__lista menu__lista--lateral">
                     <li>
                         <a class="menu__enlace menu__enlace--lateral" href="crear.html" aria-label="Publicar">
@@ -182,7 +143,7 @@
                     </li>
                 </ul>
         </nav>
-        <script type="module" src="js/contacto.js"></script>
+        <script type="module" src="js/index.js"></script>
         <script type="module" src="js/sesion.js"></script>
         <script type="module" src="js/tema.js"></script>
     </body>

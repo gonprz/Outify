@@ -20,3 +20,4 @@ He usado IA para:
 Revisar el código y buscar fallos: detectar fallos en el código que no llegaba a encontrar y señalarmelos para corregir con mayor velocidad.
 Ayuda en el JavaScript: adaptar el código que crea las listas a las nuevas etiquetas y clases.
 Modificar código: simplificacion de pequeños bloques de código para mayor limpieza y claridad.
+Detalle: la he usado para que me explicara y guiara para hacer el detalle de la señal de prohibido en el fondo de las pantallas.

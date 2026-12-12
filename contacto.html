@@ -3,14 +3,14 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Outify - Registro</title>
+        <title>Outify - Contacto</title>
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://gstatic.com" crossorigin>
         <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
         <link rel="stylesheet" href="css/main.css">
     </head>
 
-    <body class="vista vista--formulario">
+    <body class="vista vista--formulario fondo-marca">
         <header class="cabecera cabecera--marca cabecera--escritorio">
             <p class="logo solo-escritorio">
                 <span class="logo__texto">
@@ -48,7 +48,7 @@
                         <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M10 18L4 12L10 6M4 12H14.5M20 12H17.5" />
                     </svg>
                 </a>
-                <h1 class="cabecera__titulo">Registro</h1>
+                <h1 class="cabecera__titulo">Contacto</h1>
                 <span class="cabecera__hueco" aria-hidden="true"></span>
             </nav>
             <p class="sesion oculto-escritorio" id="zona-sesion"></p>
@@ -56,13 +56,13 @@
 
         <main class="principal principal--formulario">
             <section class="principal__bloque--formulario" aria-labelledby="tituloFormulario">
-                <h2 class="subtitulo" id="tituloFormulario">Crear cuenta</h2>
+                <h2 class="subtitulo" id="tituloFormulario">Enviar consulta</h2>
 
-                <form id="formRegistro" class="formulario" novalidate>
+                <form id="formContacto" class="formulario" novalidate>
                     <p class="campo">
-                        <label class="campo__rotulo" for="nombre">Nombre de usuario</label>
-                        <input class="campo__control" type="text" id="nombre" name="nombre" required minlength="3" maxlength="20"
-                               autocomplete="username" aria-describedby="error-nombre">
+                        <label class="campo__rotulo" for="nombre">Nombre</label>
+                        <input class="campo__control" type="text" id="nombre" name="nombre" required minlength="2" maxlength="40"
+                               autocomplete="name" aria-describedby="error-nombre">
                         <span class="aviso aviso--error" id="error-nombre"></span>
                     </p>
 
@@ -74,52 +74,57 @@
                     </p>
 
                     <p class="campo">
-                        <label class="campo__rotulo" for="password">Contraseña</label>
-                        <input class="campo__control" type="password" id="password" name="password"
-                               autocomplete="new-password" aria-describedby="ayuda-password error-password">
-                        <span class="campo__ayuda" id="ayuda-password">Mínimo 8 caracteres, una mayúscula y un número.</span>
-                        <span class="aviso aviso--error" id="error-password"></span>
-                    </p>
-
-                    <p class="campo">
-                        <label class="campo__rotulo" for="repetirPassword">Repetir contraseña</label>
-                        <input class="campo__control" type="password" id="repetirPassword" name="repetirPassword" required
-                               autocomplete="new-password" aria-describedby="error-repetirPassword">
-                        <span class="aviso aviso--error" id="error-repetirPassword"></span>
-                    </p>
-
-                    <p class="campo">
-                        <label class="campo__rotulo" for="fechaNacimiento">Fecha de nacimiento</label>
-                        <input class="campo__control" type="date" id="fechaNacimiento" name="fechaNacimiento" required
-                               data-edad-minima="18" aria-describedby="error-fechaNacimiento">
-                        <span class="aviso aviso--error" id="error-fechaNacimiento"></span>
+                        <label class="campo__rotulo" for="telefono">Teléfono (opcional)</label>
+                        <input class="campo__control" type="tel" id="telefono" name="telefono"
+                               autocomplete="tel" aria-describedby="ayuda-telefono error-telefono">
+                        <span class="campo__ayuda" id="ayuda-telefono">Obligatorio si marcas que prefieres que te llamemos.</span>
+                        <span class="aviso aviso--error" id="error-telefono"></span>
                     </p>
 
                     <p class="campo campo--casilla">
-                        <input class="campo__control campo__check" type="checkbox" id="condiciones" name="condiciones" required
-                               aria-describedby="error-condiciones">
-                        <label class="campo__rotulo" for="condiciones">Acepto las condiciones de uso</label>
-                        <span class="aviso aviso--error aviso--casilla" id="error-condiciones"></span>
+                        <input class="campo__control campo__check" type="checkbox" id="prefieroLlamada" name="prefieroLlamada">
+                        <label class="campo__rotulo" for="prefieroLlamada">Prefiero que me llaméis</label>
+                    </p>
+
+                    <p class="campo">
+                        <label class="campo__rotulo" for="motivo">Motivo de contacto</label>
+                        <select class="campo__control" id="motivo" name="motivo" required aria-describedby="error-motivo">
+                            <option value="">Selecciona un motivo</option>
+                            <option value="incidencia-subasta">Incidencia con una subasta o puja</option>
+                            <option value="estado-envio">Consulta sobre envío o entrega de prenda</option>
+                            <option value="autenticidad">Verificar autenticidad de un artículo</option>
+                            <option value="problema-cuenta">Problema con mi cuenta o perfil</option>
+                            <option value="sugerencia">Sugerencia para Outify</option>
+                        </select>
+                        <span class="aviso aviso--error" id="error-motivo"></span>
+                    </p>
+
+                    <p class="campo">
+                        <label class="campo__rotulo" for="mensaje">Mensaje</label>
+                        <textarea class="campo__control" id="mensaje" name="mensaje" rows="5" required minlength="20" maxlength="500"
+                                  aria-describedby="contador-mensaje error-mensaje"></textarea>
+                        <span class="campo__ayuda" id="contador-mensaje">0 / 500 caracteres (mínimo 20)</span>
+                        <span class="aviso aviso--error" id="error-mensaje"></span>
                     </p>
 
                     <p class="formulario__acciones">
-                        <button type="submit" class="boton boton--primario" id="btnGuardar">Registrarme</button>
-                        <button type="button" class="boton boton--secundario" id="btnCancelar" hidden>Cancelar edición</button>
+                        <button type="submit" class="boton boton--primario" id="btnEnviar">Enviar mensaje</button>
                     </p>
+                    <p class="campo__ayuda" id="estadoEnvio" role="status"></p>
                 </form>
             </section>
 
             <hr class="separador">
 
-            <section class="principal__bloque--formulario" aria-labelledby="tituloUsuarios">
-                <h2 class="subtitulo" id="tituloUsuarios">Usuarios</h2>
-                <p class="campo__ayuda aviso aviso--vacio" id="sinUsuarios">Todavía no hay usuarios registrados.</p>
-                <ul class="lista" id="listaUsuarios"></ul>
+            <section class="principal__bloque--formulario" aria-labelledby="tituloMensajes">
+                <h2 class="subtitulo" id="tituloMensajes">Mensajes enviados</h2>
+                <p class="campo__ayuda aviso aviso--vacio" id="sinMensajes">Todavía no has enviado ningún mensaje.</p>
+                <ul class="lista" id="listaMensajes"></ul>
             </section>
         </main>
 
         <dialog id="dialogoBorrar" aria-labelledby="tituloDialogoBorrar">
-            <h3 id="tituloDialogoBorrar">Borrar usuario</h3>
+            <h3 id="tituloDialogoBorrar">Borrar mensaje</h3>
             <p id="textoDialogoBorrar"></p>
             <p class="formulario__acciones">
                 <button type="button" class="boton boton--peligro" id="btnConfirmarBorrar">Borrar</button>
@@ -177,7 +182,7 @@
                     </li>
                 </ul>
         </nav>
-        <script type="module" src="js/registro.js"></script>
+        <script type="module" src="js/contacto.js"></script>
         <script type="module" src="js/sesion.js"></script>
         <script type="module" src="js/tema.js"></script>
     </body>
