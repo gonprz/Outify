@@ -47,13 +47,13 @@ const reglas = {
 
 const estadoGuardando = document.createElement("p");
 estadoGuardando.id = "estadoGuardando";
-estadoGuardando.className = "estadoCargando";
+estadoGuardando.className = "aviso aviso--cargando";
 estadoGuardando.hidden = true;
 estadoGuardando.textContent = "Guardando cambios…";
 
 const estadoError = document.createElement("p");
 estadoError.id = "estadoErrorRegistro";
-estadoError.className = "mensajeError";
+estadoError.className = "aviso aviso--error";
 estadoError.hidden = true;
 
 const formularioPadre = formulario.closest("section") || formulario.parentElement;
@@ -214,25 +214,26 @@ async function pintarUsuarios() {
 
     usuarios.forEach((usuario) => {
         const fila = document.createElement("li");
-        fila.className = "filaSubasta";
+        fila.className = "subasta";
 
-        const info = document.createElement("div");
-        info.className = "filaInfo";
+        const info = document.createElement("ul");
+        info.className = "subasta__info";
 
-        const nombre = document.createElement("p");
-        nombre.className = "filaNombre";
+        const nombre = document.createElement("li");
+        nombre.className = "subasta__nombre subasta__dato";
         nombre.textContent = usuario.nombre;
 
-        const correo = document.createElement("p");
+        const correo = document.createElement("li");
+        correo.className = "subasta__dato";
         correo.textContent = usuario.correo;
 
         info.append(nombre, correo);
 
-        const acciones = document.createElement("div");
-        acciones.className = "filaAcciones";
+        const acciones = document.createElement("p");
+        acciones.className = "subasta__acciones";
         acciones.append(
-            crearBoton("Editar", "editar", usuario.id, "btnSecundario"),
-            crearBoton("Borrar", "borrar", usuario.id, "btnPeligro")
+            crearBoton("Editar", "editar", usuario.id, "boton boton--secundario"),
+            crearBoton("Borrar", "borrar", usuario.id, "boton boton--peligro")
         );
 
         fila.append(info, acciones);

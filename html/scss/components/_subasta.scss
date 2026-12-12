@@ -1,0 +1,135 @@
+.subasta {
+    color: var(--color-text-icons);
+}
+
+.subasta__imagen {
+    background-color: var(--color-background-buttonText);
+}
+
+.subasta__nombre {
+    font-size: var(--font-body);
+    font-weight: var(--font-weight-medium);
+}
+
+.subasta__dato {
+    font-size: var(--font-body-secondary);
+}
+
+.lista {
+    margin: 0;
+    padding: 0 var(--space-24);
+}
+.subasta {
+    display: flex;
+    align-items: center;
+    gap: var(--space-16);
+    margin-bottom: var(--space-16);
+    margin-top: var(--space-30);
+}
+.subasta__imagen {
+    object-fit: cover;
+}
+.subasta__info {
+    flex: 1;
+}
+.subasta__dato {
+    margin: 0 0 var(--space-4) 0;
+}
+.subasta__acciones {
+    display: flex;
+    gap: var(--space-8);
+}
+
+.subasta--tarjeta {
+    flex-direction: column;
+    gap: var(--space-8);
+    width: var(--size-160);
+    text-align: center;
+}
+
+.subasta__imagen--tarjeta {
+    width: var(--size-160);
+    height: var(--size-160);
+}
+
+.lista--destacadas {
+    container: lista / inline-size;
+}
+
+@container lista (max-width: 14rem) {
+    .subasta {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+@include from($bp-lg) {
+    .destacadas {
+        grid-area: destacadas;
+        overflow-y: auto;
+        padding: var(--space-20) var(--space-16) var(--space-40) var(--space-16);
+        border-left: var(--border-width-1) solid var(--color-varios);
+    }
+    .destacadas__titulo {
+        font-size: var(--font-title-h3);
+        font-weight: var(--font-weight-semibold);
+        color: var(--color-text-icons);
+    }
+    .lista--destacadas {
+        padding: 0;
+    }
+    .subasta--destacada {
+        margin-top: var(--space-20);
+    }
+    .lista--fila {
+        display: flex;
+        gap: var(--space-32);
+        overflow-x: auto;
+        padding: var(--space-24) var(--space-48) var(--space-16) var(--space-48);
+    }
+    .subasta--fila {
+        flex: 0 0 var(--size-160);
+        flex-direction: column;
+        gap: var(--space-8);
+        margin: 0;
+        text-align: center;
+    }
+
+    .subasta__imagen--fila {
+        width: var(--size-160);
+        height: var(--size-160);
+        object-fit: cover;
+    }
+    .subasta__texto--fila {
+        font-size: var(--font-body-secondary);
+    }
+    .amigos {
+        flex-direction: column;
+        margin-top: var(--space-16);
+        padding-top: var(--space-32);
+        border-top: var(--border-width-1) solid var(--color-varios);
+    }
+    .amigos__titulo {
+        padding: 0 var(--space-48);
+        font-size: var(--font-title-h3);
+        font-weight: var(--font-weight-semibold);
+    }
+    .amigos {
+        margin-top: 0;
+        padding-top: var(--space-20);
+    }
+    .lista--fila {
+        overflow-y: hidden;
+        padding-top: var(--space-16);
+        padding-bottom: var(--space-8);
+    }
+    .subasta--fila {
+        flex: 0 0 max(var(--size-120), calc((100cqh - var(--size-305)) / 2));
+        align-self: flex-start;
+    }
+    .subasta__imagen--fila {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 1;
+    }
+}

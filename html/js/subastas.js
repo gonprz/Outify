@@ -13,12 +13,12 @@ estadoCargando.textContent = "Cargando subastas…";
 
 const estadoError = document.createElement("p");
 estadoError.id = "estadoError";
-estadoError.className = "mensajeError";
+estadoError.className = "aviso aviso--error oculto-escritorio";
 estadoError.hidden = true;
 
 const estadoVacio = document.createElement("p");
 estadoVacio.id = "estadoVacio";
-estadoVacio.className = "textoVacio";
+estadoVacio.className = "aviso aviso--vacio oculto-escritorio";
 estadoVacio.hidden = true;
 
 listaPrincipal.before(estadoCargando, estadoError, estadoVacio);

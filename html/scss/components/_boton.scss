@@ -1,0 +1,132 @@
+.boton {
+    border: none;
+    border-radius: var(--buttonRadius);
+    font-size: var(--font-body);
+    font-weight: var(--font-weight-medium);
+    cursor: pointer;
+}
+
+.boton--confirmar {
+    background-color: var(--color-buttons);
+    color: var(--color-background-buttonText);
+    padding: var(--space-8) var(--space-16);
+}
+
+.boton--gestion {
+    background-color: var(--color-buttons);
+    color: var(--color-background-buttonText);
+    padding: var(--space-10) var(--space-20);
+}
+
+.boton--primario,
+.boton--secundario,
+.boton--peligro {
+    padding: var(--space-10) var(--space-20);
+}
+
+.boton--primario {
+    background-color: var(--color-buttons);
+    color: var(--color-background-buttonText);
+    border: var(--border-width-1) solid var(--color-buttons);
+}
+
+.boton--secundario {
+    background-color: transparent;
+    color: var(--color-text-icons);
+    border: var(--border-width-1) solid var(--color-text-icons);
+}
+
+.boton--peligro {
+    background-color: var(--color-error);
+    color: var(--color-background-buttonText);
+    border: var(--border-width-1) solid var(--color-error);
+}
+
+.boton--aceptar {
+    background: none;
+    border: var(--border-width-1) solid var(--color-buttons);
+    color: var(--color-buttons);
+    padding: var(--space-6) var(--space-14);
+    font-size: var(--font-body-secondary);
+    flex-shrink: 0;
+}
+
+.boton--modo {
+    background-color: var(--color-buttons);
+    color: var(--color-background-buttonText);
+    padding: var(--space-6) var(--space-14);
+    font-size: var(--font-body-secondary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.boton--sesion {
+    background: none;
+    border: var(--border-width-1) solid var(--color-text-icons);
+    color: var(--color-text-icons);
+    padding: var(--space-6) var(--space-12);
+    font-size: var(--font-body-secondary);
+    font-weight: var(--font-weight-regular);
+}
+
+.boton--cerrar {
+    background: none;
+    border-radius: 0;
+    font-size: var(--font-title-h2);
+    font-weight: var(--font-weight-regular);
+}
+
+.boton--confirmar:hover:not(:disabled),
+.boton--confirmar.is-hover,
+.boton--confirmar.is-active,
+.boton--gestion:hover:not(:disabled),
+.boton--gestion.is-hover,
+.boton--gestion.is-active,
+.boton--primario:hover:not(:disabled),
+.boton--primario.is-hover,
+.boton--primario.is-active,
+.boton--modo:hover:not(:disabled),
+.boton--modo.is-hover,
+.boton--modo.is-active {
+    background-color: var(--color-buttons-hover);
+}
+
+.boton--secundario:hover:not(:disabled),
+.boton--secundario.is-hover,
+.boton--secundario.is-active,
+.boton--sesion:hover:not(:disabled),
+.boton--sesion.is-hover,
+.boton--sesion.is-active {
+    background-color: var(--color-text-icons);
+    color: var(--color-background-buttonText);
+}
+
+.boton--peligro:hover:not(:disabled),
+.boton--peligro.is-hover,
+.boton--peligro.is-active {
+    filter: brightness(var(--brightness-hover));
+}
+
+.boton--aceptar:hover:not(:disabled),
+.boton--aceptar.is-hover,
+.boton--aceptar.is-active {
+    background-color: var(--color-buttons);
+    color: var(--color-background-buttonText);
+}
+
+.boton--cerrar:hover:not(:disabled),
+.boton--cerrar.is-hover,
+.boton--cerrar.is-active {
+    color: var(--color-error);
+}
+
+.boton:active:not(:disabled),
+.boton.is-active {
+    filter: brightness(var(--brightness-active));
+}
+
+.is-focus {
+    outline: var(--border-width-2) solid var(--color-buttons);
+    outline-offset: var(--border-width-2);
+}

@@ -30,31 +30,31 @@ export function pintarTarjeta(subasta, contenedor) {
 export function crearFila(subasta, nombreVendedor){
 
     const li = document.createElement("li");
-    li.classList.add("filaSubasta");
+    li.classList.add("subasta");
     li.dataset.id = subasta.id;
 
-    const info = document.createElement("section");
-    info.classList.add("filaInfo");
+    const info = document.createElement("ul");
+    info.classList.add("subasta__info");
 
-    const nombre = document.createElement("p");
-    nombre.classList.add("filaNombre");
+    const nombre = document.createElement("li");
+    nombre.classList.add("subasta__nombre", "subasta__dato");
     nombre.textContent = subasta.nombre;
 
-    const marca = document.createElement("p");
-    marca.classList.add("filaMarca");
+    const marca = document.createElement("li");
+    marca.classList.add("subasta__marca", "subasta__dato");
     marca.textContent = subasta.marca;
 
-    const vendedorTexto = document.createElement("p");
-    vendedorTexto.classList.add("filaVendedor");
+    const vendedorTexto = document.createElement("li");
+    vendedorTexto.classList.add("subasta__vendedor", "subasta__dato");
     vendedorTexto.textContent = nombreVendedor;
 
-    const puja = document.createElement("p");
-    puja.classList.add("filaPuja");
+    const puja = document.createElement("li");
+    puja.classList.add("subasta__puja", "subasta__dato");
     puja.textContent = `${subasta.pujaActual}€`;
 
     const boton = document.createElement("button");
     boton.type = "button";
-    boton.classList.add("btnGestion");
+    boton.classList.add("boton", "boton--gestion");
     boton.textContent = "Pujar";
 
     info.append(nombre, marca, vendedorTexto, puja);
@@ -77,7 +77,7 @@ export function pintarSubastas(subastas, usuarios, contenedor) {
 
 export function crearResumen(subconjunto, total) {
     const resumen = document.createElement("p");
-    resumen.classList.add("resumen");
+    resumen.classList.add("resumen", "oculto-escritorio");
 
     return resumen;
 }

@@ -1,0 +1,88 @@
+@include from($bp-lg) {
+    .vista {
+        display: grid;
+        grid-template-columns: var(--size-220) minmax(0, 1fr) var(--size-300);
+        grid-template-rows: auto 1fr;
+        grid-template-areas:
+            "cabecera cabecera cabecera"
+            "menu principal destacadas";
+        height: 100vh;
+        overflow: hidden;
+        padding-bottom: 0;
+    }
+    .principal {
+        grid-area: principal;
+        overflow-y: auto;
+        padding: var(--space-8) var(--space-40) var(--space-40) var(--space-40);
+    }
+    .solo-escritorio {
+        display: flex;
+    }
+    .principal--crear {
+        grid-area: principal;
+        overflow-y: auto;
+        padding: var(--space-32) var(--space-40) var(--space-40) var(--space-40);
+    }
+    .principal__bloque--crear {
+        max-width: var(--size-420);
+        margin-left: auto;
+        margin-right: auto;
+    }
+    .principal__titulo {
+        font-size: var(--font-title-h3);
+        font-weight: var(--font-weight-semibold);
+        color: var(--color-text-icons);
+    }
+    .principal--perfil {
+        grid-area: principal;
+        overflow-y: auto;
+        padding: var(--space-48) var(--space-40) var(--space-40) var(--space-40);
+    }
+    .principal__bloque--perfil {
+        max-width: var(--size-480);
+        margin-left: auto;
+        margin-right: auto;
+    }
+    .vista--subastas {
+        grid-template-columns: var(--size-220) minmax(0, 1fr);
+        grid-template-areas:
+            "cabecera cabecera"
+            "menu principal";
+    }
+    .principal--subastas {
+        grid-area: principal;
+        display: grid;
+        grid-template-columns: auto minmax(0, var(--size-420)) 1fr;
+        align-content: start;
+        align-items: center;
+        overflow-y: auto;
+        padding: var(--space-32) 0;
+    }
+    .principal__bloque--subastas {
+        grid-column: 1 / -1;
+    }
+    .principal--subastas {
+        container-type: size;
+        grid-template-rows: auto max-content max-content;
+        min-height: 0;
+        padding: var(--space-24) 0 0 0;
+    }
+}
+
+@include from($bp-lg) {
+    .vista--formulario {
+        grid-template-columns: var(--size-220) minmax(0, 1fr);
+        grid-template-areas:
+            "cabecera cabecera"
+            "menu principal";
+    }
+    .principal--formulario {
+        grid-area: principal;
+        overflow-y: auto;
+        padding: var(--space-32) var(--space-40) var(--space-40) var(--space-40);
+    }
+    .principal__bloque--formulario {
+        max-width: var(--size-480);
+        margin: 0 auto var(--space-32) auto;
+    }
+}

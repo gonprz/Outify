@@ -1,0 +1,40 @@
+.catalogo {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(var(--size-400), 100%), 1fr));
+}
+.catalogo__modo {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-24);
+    padding: var(--space-24);
+    background-color: var(--color-background-buttonText);
+    color: var(--color-text-icons);
+    min-width: 0;
+}
+.catalogo__bloque {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-12);
+}
+.catalogo__fila {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-12);
+    list-style: none;
+}
+.catalogo__ancho {
+    align-self: stretch;
+}
+.catalogo__estrecho {
+    width: var(--size-220);
+    max-width: 100%;
+}
+.menu--estatico {
+    position: static;
+}
+.dialogo--estatico {
+    position: static;
+    margin: 0;
+}

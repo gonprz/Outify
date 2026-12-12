@@ -1,8 +1,12 @@
 import { obtenerTodos, obtenerPorId, crear, borrar } from "./almacen.js";
 import { validarNombre, validarEmail, validarTelefono, validarMotivo, validarMensaje } from "./validacion.js";
+import { leerCookie, escribirCookie } from "./cookies.js";
 import { renderSesion, haySesion } from "./sesion.js";
 
 const COLECCION = "mensajes";
+
+const COOKIE_CONTACTO = "outify_ultimoContacto";
+const DIAS_COOKIE = 30;
 
 const formularios = document.getElementById("formContacto");
 const estadoEnvio = document.getElementById("estadoEnvio");
@@ -48,13 +52,13 @@ const reglas = {
 
 const estadoEnviando = document.createElement("p");
 estadoEnviando.id = "estadoEnviando";
-estadoEnviando.className = "estadoCargando";
+estadoEnviando.className = "aviso aviso--cargando";
 estadoEnviando.hidden = true;
 estadoEnviando.textContent = "Enviando mensaje…";
 
 const estadoError = document.createElement("p");
 estadoError.id = "estadoErrorContacto";
-estadoError.className = "mensajeError";
+estadoError.className = "aviso aviso--error";
 estadoError.hidden = true;
 
 const formPadre = formularios.closest("section") || formularios.parentElement;
@@ -164,6 +168,12 @@ formularios.addEventListener("submit", async (evento) => {
     try {
         await crear(COLECCION, mensaje);
 
+        escribirCookie(
+            COOKIE_CONTACTO,
+            JSON.stringify({nombre: mensaje.nombre, correo: mensaje.correo}),
+            DIAS_COOKIE
+        );
+
         limpiarFormulario();
         await pintarMensaje();
         estadoEnvio.textContent = "Mensaje enviado, ya le responderemos";
@@ -189,41 +199,42 @@ async function pintarMensaje() {
 
     [...mensajes].reverse().forEach((mensaje) => {
         const fila = document.createElement("li");
-        fila.className = "filaSubasta";
+        fila.className = "subasta";
 
-        const info = document.createElement("div");
-        info.className = "filaInfo";
+        const info = document.createElement("ul");
+        info.className = "subasta__info";
 
-        const motivo = document.createElement("p");
-        motivo.className = "filaNombre";
+        const motivo = document.createElement("li");
+        motivo.className = "subasta__nombre subasta__dato";
         motivo.textContent = textoMotivo(mensaje.motivo);
 
-        const texto = document.createElement("p");
+        const texto = document.createElement("li");
+        texto.className = "subasta__dato";
         texto.textContent = mensaje.mensaje;
 
         const fecha = new Date(mensaje.fecha).toLocaleString("es-ES", {
             dateStyle: "short", timeStyle: "short"
         });
 
-        const datos = document.createElement("p");
-        datos.className = "ayudaCampo";
+        const datos = document.createElement("li");
+        datos.className = "subasta__dato";
         datos.textContent = `${mensaje.nombre} - ${mensaje.correo} - ${fecha}`;
 
         info.append(motivo, texto, datos);
 
         if (mensaje.prefieroLlamada) {
-            const llamada = document.createElement("p");
-            llamada.className = "ayudaCampo";
+            const llamada = document.createElement("li");
+            llamada.className = "subasta__dato";
             llamada.textContent = "Prefiere que le llamen";
             info.append(llamada);
         }
 
-        const acciones = document.createElement("div");
-        acciones.className = "filaAcciones";
+        const acciones = document.createElement("p");
+        acciones.className = "subasta__acciones";
 
         const btnBorrar = document.createElement("button");
         btnBorrar.type = "button";
-        btnBorrar.className = "btnPeligro";
+        btnBorrar.className = "boton boton--peligro";
         btnBorrar.textContent = "Borrar";
         btnBorrar.dataset.accion = "borrar";
         btnBorrar.dataset.id = mensaje.id;
@@ -291,6 +302,22 @@ btnCancelarBorrar.addEventListener("click", () => {
     dialogoBorrar.close();
 });
 
+function rellenarDesdeCookie() {
+    const texto = leerCookie(COOKIE_CONTACTO);
+    if (texto === null) {
+        return;
+    }
+    
+    try {
+        const datos = JSON.parse(texto);
+        campos.nombre.value = datos.nombre ?? "";
+        campos.correo.value = datos.correo ?? "";
+    } catch (error) {
+        console.error("La cookie esta bien corrupta", error);
+    }
+}
+
+rellenarDesdeCookie();
 actualizarContador();
 pintarMensaje();
 renderSesion();

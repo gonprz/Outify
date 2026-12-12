@@ -35,7 +35,7 @@ export function renderSesion(contenedorId = 'zona-sesion') {
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.textContent = 'Cerrar sesión';
-        btn.className = 'btnCerrarSesion';
+        btn.className = 'boton boton--sesion';
         btn.addEventListener('click', () => {
             cerrarSesion();
             renderSesion(contenedorId);

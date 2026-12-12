@@ -10,7 +10,7 @@ const zonaError = document.getElementById("error-login");
 formulario.addEventListener("submit", async (evento) => {
     evento.preventDefault();
     zonaError.textContent = "";
-    zonaError.className = "mensajeError";
+    zonaError.className = "aviso aviso--error";
 
     let hayError = false;
 
@@ -60,7 +60,7 @@ formulario.addEventListener("submit", async (evento) => {
         iniciarSesion(usuario);
         renderSesion();
 
-        zonaError.className = "mensajeExito";
+        zonaError.className = "aviso aviso--exito";
         zonaError.textContent = `Acceso correcto. Bienvenido/a, ${usuario.nombre}.`;
 
         setTimeout(() => {

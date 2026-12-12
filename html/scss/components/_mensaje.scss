@@ -1,0 +1,158 @@
+.mensajes {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+.mensaje {
+    display: flex;
+    align-items: center;
+    gap: var(--space-12);
+    padding: var(--space-16) var(--space-24);
+    border-bottom: var(--border-width-1) solid var(--color-background-buttonText);
+}
+.mensaje__avatar {
+    width: var(--size-44);
+    height: var(--size-44);
+    border-radius: var(--radius-round);
+    object-fit: cover;
+    flex-shrink: 0;
+}
+.mensaje__info {
+    flex: 1;
+    min-width: 0;
+}
+.mensaje__nombre {
+    font-size: var(--font-body);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text-icons);
+    margin: 0 0 var(--space-4) 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.mensaje__preview {
+    font-size: var(--font-body-secondary);
+    font-weight: var(--font-weight-regular);
+    color: var(--color-text-icons);
+    margin: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    opacity: var(--opacity-secondary);
+}
+.mensaje__hora {
+    font-size: var(--font-caption);
+    color: var(--color-text-icons);
+    margin: 0;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+.mensaje__contador {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--size-24);
+    height: var(--size-24);
+    background-color: var(--color-buttons);
+    color: var(--color-background-buttonText);
+    border-radius: var(--radius-round);
+    font-size: var(--font-caption);
+    font-weight: var(--font-weight-semibold);
+    flex-shrink: 0;
+    margin-left: var(--space-8);
+}
+
+@include from($bp-lg) {
+    .principal--mensajes {
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+        padding: 0;
+    }
+    .chat {
+        flex: 1;
+        flex-direction: column;
+        min-height: 0;
+    }
+    .chat__cabecera {
+        display: flex;
+        align-items: center;
+        gap: var(--space-14);
+        padding: var(--space-14) var(--space-16);
+        border-bottom: var(--border-width-1) solid var(--color-varios);
+    }
+    .chat__avatar {
+        width: var(--size-44);
+        height: var(--size-44);
+        border-radius: var(--radius-round);
+        object-fit: cover;
+    }
+    .chat__texto {
+        display: flex;
+        flex-direction: column;
+        font-size: var(--font-body-secondary);
+    }
+    .chat__mensajes {
+        flex: 1;
+        overflow-y: auto;
+    }
+    .chat__enviar {
+        display: flex;
+        align-items: center;
+        gap: var(--space-20);
+        padding: var(--space-16) var(--space-24);
+        border-top: var(--border-width-1) solid var(--color-varios);
+    }
+    .chat__adjuntar {
+        display: flex;
+        background: none;
+        border: none;
+        color: var(--color-text-icons);
+        cursor: pointer;
+    }
+    .chat__campo {
+        width: 100%;
+        padding: var(--space-8) var(--space-12);
+        border: var(--border-width-1) solid var(--color-varios);
+        border-radius: var(--buttonRadius);
+        background-color: var(--color-background-buttonText);
+        color: var(--color-text-icons);
+    }
+    .panel-mensajes {
+        grid-area: destacadas;
+        overflow-y: auto;
+        padding: var(--space-32) var(--space-12) var(--space-24) var(--space-12);
+        border-left: var(--border-width-1) solid var(--color-varios);
+    }
+    .panel-mensajes__titulo {
+        font-size: var(--font-title-h3);
+        font-weight: var(--font-weight-semibold);
+        margin-bottom: var(--space-8);
+    }
+    .mensaje--lateral {
+        display: grid;
+        grid-template-columns: var(--size-44) minmax(0, 1fr) auto;
+        column-gap: var(--space-12);
+        padding: var(--space-12) var(--space-4);
+    }
+    .mensaje__avatar--lateral,
+    .mensaje__info--lateral {
+        grid-row: 1 / 3;
+    }
+    .mensaje__info--lateral {
+        display: flex;
+        flex-direction: column;
+    }
+    .mensaje__hora--lateral {
+        grid-column: 3;
+        grid-row: 1;
+    }
+    .mensaje__contador--lateral {
+        grid-column: 3;
+        grid-row: 2;
+        justify-self: center;
+        width: var(--size-20);
+        height: var(--size-20);
+        margin: 0;
+    }
+}
