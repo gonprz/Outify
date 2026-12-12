@@ -27,3 +27,6 @@ Cada color tiene sus dos valores con `light-dark()`. La app empieza siempre en c
 
 ### Uso de IA
 Uso de IA para consulta de dudas, revisión de código, busca de fallos, ayuda en el JavaScript y explicaciones para entender conceptos.
+
+### Detalle Importante
+Para que aparezcan las subastas en la columna derecha en el modo sobremesa hay que levantar el proyecto con "npm run api"
