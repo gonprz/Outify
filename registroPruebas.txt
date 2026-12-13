@@ -1,0 +1,12 @@
+PS C:\Users\gonza\OneDrive\Escritorio\2 DAW\Desarrollo de Interfaces\Outify\Outify> node C:\Users\gonza\.config\opencode\comprobar-registro.mjs
+DAWFS · Comprobación del registro de OpenCode
+
+✅ Estás en el repositorio «Outify».
+✅ El opencode.json del repositorio activa el registro: lo que hagas en este proyecto se registra.
+✅ Tu configuración personal no activa el registro: fuera del proyecto no se registra nada.
+✅ Tu clave está en su sitio («gonzalo-perez»).
+
+Última interacción registrada: hoy a las 01:15.
+   Interacciones registradas en los últimos 7 días: 27.
+
+✅ Tu registro funciona y registra solo el proyecto.

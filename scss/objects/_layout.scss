@@ -49,6 +49,9 @@
             "cabecera cabecera"
             "menu principal";
     }
+    .vista--subastas .destacadas {
+        display: none;
+    }
     .principal--subastas {
         grid-area: principal;
         display: grid;
