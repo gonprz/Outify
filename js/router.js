@@ -40,8 +40,8 @@ export class Router {
     start() {
         window.addEventListener("hashchange", () => this.navegar());
         window.addEventListener("load", () => this.navegar());
-        // Primera navegación inmediata (la página ya puede haber cargado antes de que los módulos se ejecuten)
-        this.navegar();
+        // No llamamos a navegar() aquí: el evento 'load' ya se encarga de la navegación inicial
+        // y evita la doble ejecución que duplicaba la vista al recargar.
     }
 
     /**
@@ -167,6 +167,7 @@ export class Router {
             "/login": { body: "vista--formulario", app: "principal--formulario" },
             "/registro": { body: "vista--formulario", app: "principal--formulario" },
             "/perfil": { body: "vista--perfil", app: "principal--perfil" },
+            "/usuario/:id": { body: "vista--perfil", app: "principal--perfil" },
             "/subastas": { body: "vista--subastas", app: "principal--subastas" },
             "/crear": { body: "vista--crear", app: "principal--crear" },
             "/mensajeria": { body: "vista--mensajes", app: "principal--mensajes" },

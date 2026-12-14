@@ -1,5 +1,6 @@
 import { crear } from "../almacen.js";
 import { usuarioActual, haySesion, renderSesion } from "../sesion.js";
+import { reducirImagen } from "../imagen.js";
 
 const COLECCION = "publicaciones";
 
@@ -48,11 +49,42 @@ export async function crearPublicacion(params, contexto) {
     const figuraFoto = document.createElement("figure");
     figuraFoto.className = "foto-prenda foto-prenda--crear principal__bloque--crear";
 
+    // Contenedor para la imagen (preview) o el placeholder
+    const contenedorFoto = document.createElement("div");
+    contenedorFoto.className = "foto-prenda__contenedor";
+    contenedorFoto.style.cssText = "width:100%;height:100%;display:flex;align-items:center;justify-content:center;";
+
+    // Placeholder inicial: recuadro gris con símbolo "+"
+    const placeholder = document.createElement("div");
+    placeholder.className = "foto-prenda__placeholder";
+    placeholder.style.cssText = `
+        width: 100%;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        background-color: var(--color-background-buttonText);
+        border: var(--border-width-2) dashed var(--color-varios);
+        border-radius: var(--radius-16);
+        color: var(--color-varios);
+        gap: var(--space-8);
+        padding: var(--space-24);
+        text-align: center;
+    `;
+    placeholder.innerHTML = `
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:48px;height:48px;">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+        </svg>
+        <span style="font-size:var(--font-body-secondary);">Añadir foto</span>
+    `;
+
     const imgFoto = document.createElement("img");
     imgFoto.className = "foto-prenda__imagen";
-    imgFoto.src = "assets/img/PantalonesImagen.jpg"; // placeholder
     imgFoto.alt = "Prenda a crear";
     imgFoto.id = "previewFoto";
+    imgFoto.style.display = "none"; // Oculta hasta que se seleccione imagen
 
     const inputFoto = document.createElement("input");
     inputFoto.type = "file";
@@ -60,10 +92,23 @@ export async function crearPublicacion(params, contexto) {
     inputFoto.accept = "image/*";
     inputFoto.hidden = true;
 
-    figuraFoto.append(imgFoto, inputFoto);
+    contenedorFoto.append(placeholder, imgFoto, inputFoto);
+    figuraFoto.appendChild(contenedorFoto);
 
-    // Click en la foto abre selector de archivo
-    figuraFoto.addEventListener("click", () => inputFoto.click());
+    // Click en el contenedor abre selector de archivo
+    contenedorFoto.addEventListener("click", (e) => {
+        if (e.target !== imgFoto) { // No abrir si click en la imagen ya cargada
+            inputFoto.click();
+        }
+    });
+
+    // --- Botón Confirmar (móvil) - encima del recuadro, alineado a la derecha ---
+    const btnConfirmarMovil = document.createElement("button");
+    btnConfirmarMovil.type = "button";
+    btnConfirmarMovil.className = "boton boton--confirmar oculto-escritorio btn-confirmar-movil";
+    btnConfirmarMovil.textContent = "Confirmar";
+    btnConfirmarMovil.addEventListener("click", enviarPublicacion);
+
 
     // --- Editor descripción ---
     const editor = document.createElement("p");
@@ -81,8 +126,8 @@ export async function crearPublicacion(params, contexto) {
 
     editor.append(labelDesc, textareaDesc);
 
-    // Montar main
-    main.append(cabecera, figuraFoto, editor);
+    // Montar main (sin btnConfirmarMovil, ya está dentro de contenedorFoto)
+    main.append(cabecera, btnConfirmarMovil, figuraFoto, editor);
     app.appendChild(main);
 
     // --- Aside música ---
@@ -106,7 +151,7 @@ export async function crearPublicacion(params, contexto) {
     buscadorMusica.appendChild(inputBuscarMusica);
 
     const sectionCanciones = document.createElement("section");
-    sectionCanciones.className = "canciones canciones--columna";
+    sectionCanciones.className = "canciones";
     sectionCanciones.setAttribute("aria-label", "Canciones");
 
     const h2Canciones = document.createElement("h2");
@@ -132,6 +177,8 @@ export async function crearPublicacion(params, contexto) {
         { titulo: "Nights", artista: "Frank Ocean", portada: "assets/img/LongLiveAsap.png" },
         { titulo: "Lost", artista: "Frank Ocean", portada: "assets/img/LongLiveAsap.png" },
         { titulo: "Self Control", artista: "Frank Ocean", portada: "assets/img/LongLiveAsap.png" },
+        { titulo: "Angels", artista: "A$AP Rocky", portada: "assets/img/LongLiveAsap.png" },
+        { titulo: "Blinding Lights", artista: "The Weeknd", portada: "assets/img/LongLiveAsap.png" },
     ];
 
     function renderCanciones(filtro = "") {
@@ -182,12 +229,12 @@ export async function crearPublicacion(params, contexto) {
             return;
         }
 
-        const reader = new FileReader();
-        reader.onload = (evt) => {
-            fotoBase64 = evt.target.result;
+        reducirImagen(file).then((foto) => {
+            fotoBase64 = foto;
             imgFoto.src = fotoBase64;
-        };
-        reader.readAsDataURL(file);
+            imgFoto.style.display = "block";
+            placeholder.style.display = "none";
+        }).catch(() => alert("No se pudo leer la imagen"));
     });
 
     // --- Enviar publicación ---

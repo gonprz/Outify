@@ -1,6 +1,6 @@
-import { obtenerTodos } from "../almacen.js";
-import { pintarSubastas, crearResumen } from "../ui.js";
-import { renderSesion } from "../sesion.js";
+import { obtenerTodos, limpiarSubastasExpiradas, actualizar } from "../almacen.js";
+import { pintarSubastas, crearResumen, pintarTarjeta } from "../ui.js";
+import { renderSesion, usuarioActual } from "../sesion.js";
 
 /**
  * Vista de subastas (protegida). Renderiza buscador, filtros, ordenación
@@ -140,6 +140,32 @@ export async function subastas(params, contexto) {
     // Insertar estados antes de la lista
     listaPrincipal.before(estadoCargando, estadoError, estadoVacio);
 
+    // --- Modal tarjeta de subasta ---
+    const dialogoTarjeta = document.createElement("dialog");
+    dialogoTarjeta.id = "ventanaTarjetaSubastas";
+
+    const formCerrarTarjeta = document.createElement("form");
+    formCerrarTarjeta.setAttribute("method", "dialog");
+
+    const btnCerrarTarjeta = document.createElement("button");
+    btnCerrarTarjeta.type = "submit";
+    btnCerrarTarjeta.className = "boton boton--cerrar";
+    btnCerrarTarjeta.textContent = "X";
+    btnCerrarTarjeta.setAttribute("aria-label", "Cerrar detalle");
+
+    formCerrarTarjeta.appendChild(btnCerrarTarjeta);
+
+    const tarjetaSubasta = document.createElement("article");
+    tarjetaSubasta.id = "tarjetaSubastaSubastas";
+
+    dialogoTarjeta.appendChild(formCerrarTarjeta);
+    dialogoTarjeta.appendChild(tarjetaSubasta);
+
+    // Cerrar al click en backdrop
+    dialogoTarjeta.addEventListener("click", (e) => {
+        if (e.target === dialogoTarjeta) dialogoTarjeta.close();
+    });
+
     // --- Montar todo en app ---
     app.append(
         h2,
@@ -147,6 +173,7 @@ export async function subastas(params, contexto) {
         filtrosSection,
         listaPrincipal
     );
+    app.appendChild(dialogoTarjeta);
 
     // --- Lógica de filtros y ordenación ---
     let usuarios = [];
@@ -208,12 +235,18 @@ export async function subastas(params, contexto) {
 
     async function cargarSubastas() {
         try {
+            // Limpiar subastas expiradas antes de cargar
+            await limpiarSubastasExpiradas();
+
             estadoCargando.hidden = false;
             estadoError.hidden = true;
             estadoVacio.hidden = true;
             listaPrincipal.replaceChildren();
 
             const parametros = obtenerParametros();
+
+            // Obtener usuario actual para filtrar sus propias subastas
+            const yo = usuarioActual();
 
             const [usuariosCargados, subastas] = await Promise.all([
                 obtenerTodos("usuarios"),
@@ -222,16 +255,88 @@ export async function subastas(params, contexto) {
 
             usuarios = usuariosCargados;
 
+            // Filtrar: solo subastas de OTROS usuarios
+            const subastasOtros = yo 
+                ? subastas.filter((s) => s.idVendedor !== yo.id)
+                : subastas;
+
             estadoCargando.hidden = true;
 
-            if (subastas.length === 0) {
+            if (subastasOtros.length === 0) {
                 estadoVacio.hidden = false;
-                estadoVacio.textContent = "No hay subastas que coincidan con los criterios.";
+                estadoVacio.textContent = "No hay subastas de otros usuarios.";
             } else {
                 estadoVacio.hidden = true;
-                pintarSubastas(subastas, usuarios, listaPrincipal);
+                pintarSubastas(subastasOtros, usuarios, listaPrincipal);
+                
+                // Añadir event listeners a botones "Pujar"
+                const botones = listaPrincipal.querySelectorAll(".boton--gestion");
+                console.log("[subastas] Botones Pujar encontrados:", botones.length);
+                botones.forEach((boton) => {
+                    boton.addEventListener("click", async (e) => {
+                        console.log("[subastas] Click en Pujar");
+                        e.stopPropagation();
+                        const fila = boton.closest("[data-id]");
+                        if (!fila) {
+                            console.log("[subastas] No se encontró fila con data-id");
+                            return;
+                        }
+                        const idBuscado = Number(fila.dataset.id);
+                        console.log("[subastas] ID subasta:", idBuscado);
+                        
+                        try {
+                            // Limpiar subastas expiradas antes de buscar
+                            await limpiarSubastasExpiradas();
+                            
+                            const subastasActualizadas = await obtenerTodos("subastas");
+                            const subasta = subastasActualizadas.find((x) => x.id === idBuscado);
+                            if (!subasta) {
+                                console.log("[subastas] Subasta no encontrada");
+                                return;
+                            }
+                            console.log("[subastas] Subasta encontrada:", subasta.nombre);
+                            
+                            // Handler para pujar: actualiza en backend y UI
+                            const handlePujar = async (nuevaPuja, subastaActual) => {
+                                const yo = usuarioActual();
+                                if (!yo) throw new Error("Debes iniciar sesión para pujar");
+
+                                // Validar que no sea tu propia subasta (por si acaso)
+                                if (subastaActual.idVendedor === yo.id) {
+                                    throw new Error("No puedes pujar en tu propia subasta");
+                                }
+
+                                // Validar venta automática
+                                if (subastaActual.ventaAutomatica && nuevaPuja >= subastaActual.ventaAutomatica) {
+                                    // Si iguala o supera venta automática, cerrar subasta
+                                    await actualizar("subastas", subastaActual.id, {
+                                        pujaActual: nuevaPuja,
+                                        precioInicial: subastaActual.precioInicial ?? subastaActual.pujaActual,
+                                        idComprador: yo.id,
+                                        fechaCierre: new Date().toISOString()
+                                    });
+                                    return;
+                                }
+
+                                // Actualizar puja normal
+                                await actualizar("subastas", subastaActual.id, {
+                                    pujaActual: nuevaPuja,
+                                    precioInicial: subastaActual.precioInicial ?? subastaActual.pujaActual,
+                                    idUltimoPujador: yo.id
+                                });
+                            };
+
+                            pintarTarjeta(subasta, tarjetaSubasta, { onPujar: handlePujar });
+                            dialogoTarjeta.showModal();
+                            console.log("[subastas] Modal abierto");
+                        } catch (error) {
+                            console.error("[subastas] Error:", error);
+                        }
+                    });
+                });
+                
                 // Añadir resumen antes de la lista
-                const resumen = crearResumen(subastas, subastas);
+                const resumen = crearResumen(subastasOtros, subastasOtros);
                 listaPrincipal.before(resumen);
             }
         } catch (error) {

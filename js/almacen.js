@@ -76,3 +76,26 @@ export async function cargarTexto(ruta) {
     }
     return respuesta.text();
 }
+
+/**
+ * Elimina las subastas cuya fecha de expiración haya pasado.
+ * @returns {Promise<number>} Número de subastas eliminadas.
+ */
+export async function limpiarSubastasExpiradas() {
+    try {
+        const subastas = await obtenerTodos("subastas");
+        const ahora = new Date();
+        const expiradas = subastas.filter((s) => s.fechaExpiracion && new Date(s.fechaExpiracion) <= ahora);
+
+        if (expiradas.length === 0) return 0;
+
+        // Eliminar cada subasta expirada
+        await Promise.all(expiradas.map((s) => borrar("subastas", s.id)));
+
+        console.log(`[almacen] Eliminadas ${expiradas.length} subastas expiradas`);
+        return expiradas.length;
+    } catch (error) {
+        console.error("Error limpiando subastas expiradas:", error);
+        return 0;
+    }
+}

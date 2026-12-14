@@ -297,7 +297,7 @@ export async function mensajeria(params, contexto) {
                 const hora = fecha.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
 
                 div.innerHTML = `
-                    ${!esMio ? `<img class="mensaje__avatar" src="${usuarios.find(u => u.id === msg.emisorId)?.foto || "assets/img/pfp.jpg"}" alt="" width="28" height="28">` : ""}
+                    ${!esMio ? `<img class="mensaje__avatar" src="${usuarios.find(u => u.id === msg.emisorId)?.foto || "assets/img/pfp.jpg"}" alt="" width="44" height="44">` : ""}
                     <div class="mensaje__contenido">
                         <p class="mensaje__texto">${msg.texto}</p>
                         <span class="mensaje__hora">${hora}${esMio && msg.leido ? ' <span class="mensaje__leido" aria-label="Leído">✓✓</span>' : ""}</span>

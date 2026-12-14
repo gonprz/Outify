@@ -156,6 +156,8 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: var(--space-8);
+    padding-inline: var(--space-16);
 }
 
 .logo__icono {
@@ -171,7 +173,17 @@
 }
 
 .sesion--marca {
+    flex-direction: column;
+    align-items: flex-end;
+    gap: var(--space-4);
     margin-left: 0;
+    font-size: var(--font-caption);
+    white-space: nowrap;
+}
+
+.sesion--marca .boton--sesion {
+    padding: var(--space-4) var(--space-8);
+    font-size: var(--font-caption);
 }
 
 @include from($bp-lg) {
@@ -193,6 +205,16 @@
     }
     .cabecera__iconos--escritorio {
         margin-left: 0;
+    }
+    .sesion--marca {
+        flex-direction: row;
+        align-items: center;
+        gap: var(--space-8);
+        font-size: var(--font-body-secondary);
+    }
+    .sesion--marca .boton--sesion {
+        padding: var(--space-6) var(--space-12);
+        font-size: var(--font-body-secondary);
     }
     .logo__texto {
         display: flex;

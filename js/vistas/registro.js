@@ -20,11 +20,6 @@ const COLECCION = "usuarios";
 export async function registro(params, contexto) {
     const app = contexto.contenedor || document.getElementById("app");
 
-    if (!haySesion()) {
-        contexto.ir("#/login");
-        return;
-    }
-
     app.replaceChildren();
 
     // --- Formulario de registro ---
@@ -224,8 +219,10 @@ export async function registro(params, contexto) {
 
     // Montar todo en app
     app.appendChild(seccionFormulario);
-    app.appendChild(separador);
-    app.appendChild(seccionUsuarios);
+    if (haySesion()) {
+        app.appendChild(separador);
+        app.appendChild(seccionUsuarios);
+    }
     app.appendChild(dialogoBorrar);
 
     // --- Estado y lógica ---
@@ -378,6 +375,11 @@ export async function registro(params, contexto) {
         try {
             if (idEditando === null) {
                 await crear(COLECCION, usuario);
+                if (!haySesion()) {
+                    alert("Cuenta creada. Ya puedes iniciar sesión");
+                    contexto.ir("#/login");
+                    return;
+                }
             } else {
                 await actualizar(COLECCION, idEditando, usuario);
             }

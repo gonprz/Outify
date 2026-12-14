@@ -1,5 +1,6 @@
 import { crear } from "../almacen.js";
 import { usuarioActual, haySesion, renderSesion } from "../sesion.js";
+import { reducirImagen } from "../imagen.js";
 
 const COLECCION = "subastas";
 
@@ -50,9 +51,35 @@ export async function crearSubasta(params, contexto) {
 
     const imgFoto = document.createElement("img");
     imgFoto.className = "foto-prenda__imagen";
-    imgFoto.src = "assets/img/camisetaPlaceholder.jpg"; // placeholder
     imgFoto.alt = "Prenda en subasta";
     imgFoto.id = "previewFotoSubasta";
+    imgFoto.style.display = "none";
+
+    const placeholder = document.createElement("span");
+    placeholder.className = "foto-prenda__placeholder";
+    placeholder.style.cssText = `
+        width: 100%;
+        height: 100%;
+        box-sizing: border-box;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        background-color: var(--color-background-buttonText);
+        border: var(--border-width-2) dashed var(--color-varios);
+        border-radius: var(--radius-16);
+        color: var(--color-varios);
+        gap: var(--space-8);
+        padding: var(--space-24);
+        text-align: center;
+    `;
+    placeholder.innerHTML = `
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:48px;height:48px;">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+        </svg>
+        <span style="font-size:var(--font-body-secondary);">Añadir foto</span>
+    `;
 
     const inputFoto = document.createElement("input");
     inputFoto.type = "file";
@@ -60,7 +87,7 @@ export async function crearSubasta(params, contexto) {
     inputFoto.accept = "image/*";
     inputFoto.hidden = true;
 
-    figuraFoto.append(imgFoto, inputFoto);
+    figuraFoto.append(placeholder, imgFoto, inputFoto);
 
     // Click en la foto abre selector de archivo
     figuraFoto.addEventListener("click", () => inputFoto.click());
@@ -105,6 +132,24 @@ export async function crearSubasta(params, contexto) {
     inputEstado.id = "estadoPrenda";
 
     campoEstado.append(labelEstado, inputEstado);
+
+    // Marca de la prenda
+    const campoMarca = document.createElement("p");
+    campoMarca.className = "campo campo--subrayado campo--compacto";
+
+    const labelMarca = document.createElement("label");
+    labelMarca.className = "campo__etiqueta campo__rotulo campo__etiqueta--oculta";
+    labelMarca.textContent = "Marca";
+
+    const inputMarca = document.createElement("input");
+    inputMarca.className = "campo__control campo__linea campo__linea--subasta";
+    inputMarca.type = "text";
+    inputMarca.name = "marca";
+    inputMarca.placeholder = "Marca (ej: Nike, Adidas, Zara...)";
+    inputMarca.required = true;
+    inputMarca.id = "marcaPrenda";
+
+    campoMarca.append(labelMarca, inputMarca);
 
     // Precios (precio inicial y venta automática)
     const precios = document.createElement("fieldset");
@@ -152,10 +197,36 @@ export async function crearSubasta(params, contexto) {
 
     precios.append(campoPrecioInicial, campoVentaAuto);
 
-    fieldset.append(campoNombre, campoEstado, precios);
+    // --- Fecha de expiración ---
+    const campoExpiracion = document.createElement("p");
+    campoExpiracion.className = "campo campo--subrayado campo--compacto";
+
+    const labelExpiracion = document.createElement("label");
+    labelExpiracion.className = "campo__etiqueta campo__rotulo";
+    labelExpiracion.textContent = "Fecha de expiración";
+
+    const inputExpiracion = document.createElement("input");
+    inputExpiracion.className = "campo__control campo__linea";
+    inputExpiracion.type = "datetime-local";
+    inputExpiracion.name = "fechaExpiracion";
+    inputExpiracion.required = true;
+    inputExpiracion.id = "fechaExpiracion";
+
+    // Valor por defecto: 7 días desde ahora
+    const defaultExpiracion = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000);
+    inputExpiracion.value = defaultExpiracion.toISOString().slice(0, 16);
+
+    campoExpiracion.append(labelExpiracion, inputExpiracion);
+
+    fieldset.append(campoNombre, campoEstado, campoMarca, precios, campoExpiracion);
+
+    const btnConfirmarMovil = document.createElement("button");
+    btnConfirmarMovil.type = "button";
+    btnConfirmarMovil.className = "boton boton--confirmar oculto-escritorio btn-confirmar-movil";
+    btnConfirmarMovil.textContent = "Confirmar";
 
     // Montar main
-    main.append(cabecera, figuraFoto, fieldset);
+    main.append(cabecera, btnConfirmarMovil, figuraFoto, fieldset);
     app.appendChild(main);
 
     // --- Aside subastas destacadas ---
@@ -188,20 +259,22 @@ export async function crearSubasta(params, contexto) {
             return;
         }
 
-        const reader = new FileReader();
-        reader.onload = (evt) => {
-            fotoBase64 = evt.target.result;
+        reducirImagen(file).then((foto) => {
+            fotoBase64 = foto;
             imgFoto.src = fotoBase64;
-        };
-        reader.readAsDataURL(file);
+            imgFoto.style.display = "block";
+            placeholder.style.display = "none";
+        }).catch(() => alert("No se pudo leer la imagen"));
     });
 
     // --- Enviar subasta ---
     async function enviarSubasta() {
         const nombre = inputNombre.value.trim();
         const estado = inputEstado.value.trim();
+        const marca = inputMarca.value.trim(); // nuevo campo
         const precioInicial = inputPrecioInicial.value;
         const ventaAutomatica = inputVentaAuto.value;
+        const fechaExpiracion = inputExpiracion.value; // nuevo campo
 
         if (!nombre) {
             alert("Escribe el nombre de la prenda");
@@ -215,9 +288,21 @@ export async function crearSubasta(params, contexto) {
             return;
         }
 
+        if (!marca) {
+            alert("Escribe la marca de la prenda");
+            inputMarca.focus();
+            return;
+        }
+
         if (!precioInicial || Number(precioInicial) < 1) {
             alert("Introduce un precio inicial válido");
             inputPrecioInicial.focus();
+            return;
+        }
+
+        if (!fechaExpiracion) {
+            alert("Selecciona una fecha de expiración");
+            inputExpiracion.focus();
             return;
         }
 
@@ -226,20 +311,31 @@ export async function crearSubasta(params, contexto) {
             return;
         }
 
+        // Validar que la fecha de expiración sea futura
+        const expiracion = new Date(fechaExpiracion);
+        if (expiracion <= new Date()) {
+            alert("La fecha de expiración debe ser futura");
+            inputExpiracion.focus();
+            return;
+        }
+
         btnConfirmar.disabled = true;
         btnConfirmar.textContent = "Publicando...";
+        btnConfirmarMovil.disabled = true;
+        btnConfirmarMovil.textContent = "Publicando...";
 
         try {
             const nuevaSubasta = {
                 nombre,
                 descripcion: estado, // usamos estado como descripción
-                marca: "Usuario", // marca genérica para subastas de usuario
+                marca, // marca introducida por el usuario
                 pujaActual: Number(precioInicial),
                 precioInicial: Number(precioInicial),
                 ventaAutomatica: ventaAutomatica ? Number(ventaAutomatica) : null,
                 imagen: fotoBase64, // base64 (en producción subirías a storage)
                 idVendedor: yo.id,
-                fecha: new Date().toISOString()
+                fecha: new Date().toISOString(),
+                fechaExpiracion: expiracion.toISOString() // nuevo campo
             };
 
             await crear(COLECCION, nuevaSubasta);
@@ -252,11 +348,14 @@ export async function crearSubasta(params, contexto) {
         } finally {
             btnConfirmar.disabled = false;
             btnConfirmar.textContent = "Confirmar";
+            btnConfirmarMovil.disabled = false;
+            btnConfirmarMovil.textContent = "Confirmar";
         }
     }
 
     // Botón confirmar en cabecera
     btnConfirmar.addEventListener("click", enviarSubasta);
+    btnConfirmarMovil.addEventListener("click", enviarSubasta);
 
     // Inicializar (cargar subastas destacadas en el aside)
     try {

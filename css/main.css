@@ -15,6 +15,7 @@
   --font-body-secondary: 0.875rem;
   --font-caption: 0.75rem;
   --color-error: light-dark(#B3261E, #F2B8B5);
+  --color-warning: light-dark(#F59E0B, #FBBF24);
   --color-buttons-hover: light-dark(#035A8B, #7AC5F0);
   --font-logo: 2rem;
   --letter-spacing-logo: 0.03125rem;
@@ -143,6 +144,14 @@ dialog {
   width: 90%;
   max-width: var(--size-400);
   color: var(--color-text-icons);
+  max-height: 90vh;
+  overflow-y: auto;
+  /* Centrado horizontal y vertical sin que se corte arriba */
+  margin: auto;
+  top: 5vh;
+  bottom: 5vh;
+  left: 0;
+  right: 0;
 }
 
 dialog::backdrop {
@@ -531,6 +540,200 @@ textarea:disabled {
   height: var(--size-160);
 }
 
+/* --- Tarjeta de subasta en modal (perfil > gestión) --- */
+.tarjeta-subasta__imagen {
+  width: 100%;
+  max-width: 300px;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: var(--radius-12);
+  background-color: var(--color-background-buttonText);
+  border: var(--border-width-1) solid var(--color-varios);
+  display: block;
+  margin: 0 auto var(--space-16);
+}
+
+.tarjeta-subasta__nombre {
+  font-size: var(--font-title-h2);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-icons);
+  margin: 0 0 var(--space-8) 0;
+}
+
+.tarjeta-subasta__descripcion {
+  font-size: var(--font-body);
+  color: var(--color-text-icons);
+  opacity: 0.8;
+  margin: 0 0 var(--space-12) 0;
+  line-height: var(--line-height-tight);
+}
+
+.tarjeta-subasta__marca {
+  font-size: var(--font-body-secondary);
+  color: var(--color-varios);
+  margin: 0 0 var(--space-16) 0;
+}
+
+.tarjeta-subasta__precios {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  margin-bottom: var(--space-16);
+  padding: var(--space-16);
+  background-color: var(--color-background-buttonText);
+  border-radius: var(--radius-12);
+  border: var(--border-width-1) solid var(--color-varios);
+}
+
+.tarjeta-subasta__precio {
+  margin: 0;
+  font-size: var(--font-body);
+  color: var(--color-text-icons);
+}
+
+.tarjeta-subasta__precio--actual {
+  color: var(--color-buttons);
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-title-h3);
+}
+
+.tarjeta-subasta__fecha {
+  font-size: var(--font-caption);
+  color: var(--color-varios);
+  margin: 0;
+}
+
+/* --- Fecha de expiración --- */
+.tarjeta-subasta__expiracion {
+  margin: 0 0 var(--space-12) 0;
+  font-size: var(--font-body-secondary);
+  color: var(--color-text-icons);
+  line-height: var(--line-height-tight);
+}
+
+.tarjeta-subasta__expiracion strong {
+  font-weight: var(--font-weight-semibold);
+}
+
+.tarjeta-subasta__expiracion-fecha {
+  font-weight: var(--font-weight-regular);
+  color: var(--color-varios);
+  font-size: var(--font-caption);
+  margin-left: var(--space-8);
+}
+
+.tarjeta-subasta__expiracion--urgente {
+  color: var(--color-error);
+  font-weight: var(--font-weight-semibold);
+}
+
+.tarjeta-subasta__expiracion--proxima {
+  color: var(--color-warning, #F59E0B);
+}
+
+.tarjeta-subasta__expiracion--expirada {
+  color: var(--color-error);
+  text-decoration: line-through;
+}
+
+/* --- Formulario de puja --- */
+.tarjeta-subasta__pujar {
+  margin-top: var(--space-16);
+  padding-top: var(--space-16);
+  border-top: var(--border-width-1) solid var(--color-varios);
+}
+
+.tarjeta-subasta__pujar-label {
+  display: block;
+  font-size: var(--font-body-secondary);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-icons);
+  margin-bottom: var(--space-8);
+}
+
+.tarjeta-subasta__pujar-inputs {
+  display: flex;
+  gap: var(--space-8);
+  margin-bottom: var(--space-8);
+}
+
+.tarjeta-subasta__pujar-input {
+  flex: 1;
+  padding: var(--space-10) var(--space-14);
+  border: var(--border-width-1) solid var(--color-varios);
+  border-radius: var(--buttonRadius);
+  background-color: var(--color-background-buttonText);
+  color: var(--color-text-icons);
+  font-size: var(--font-body);
+  font-family: inherit;
+}
+
+.tarjeta-subasta__pujar-input:focus {
+  outline: var(--border-width-2) solid var(--color-buttons);
+  border-color: transparent;
+}
+
+.tarjeta-subasta__pujar-btn {
+  padding: var(--space-10) var(--space-16);
+  white-space: nowrap;
+}
+
+.tarjeta-subasta__pujar-error {
+  margin: 0;
+  font-size: var(--font-caption);
+  color: var(--color-error);
+  min-height: 1.2em;
+}
+
+.tarjeta-subasta__pujar-error.oculto {
+  display: none;
+}
+
+/* --- Modal historia --- */
+.historia-detalle {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  text-align: center;
+}
+
+.historia-detalle__cabecera {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-8);
+  padding-bottom: var(--space-12);
+  border-bottom: var(--border-width-1) solid var(--color-varios);
+}
+
+.historia-detalle__avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-round);
+  object-fit: cover;
+  border: var(--storieBorder) solid var(--color-buttons);
+}
+
+.historia-detalle__nombre {
+  margin: 0;
+  font-size: var(--font-title-h3);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-icons);
+}
+
+.historia-detalle__tiempo {
+  font-size: var(--font-body-secondary);
+  color: var(--color-varios);
+}
+
+.historia-detalle__imagen {
+  width: 100%;
+  aspect-ratio: 9/16;
+  object-fit: cover;
+  border-radius: var(--radius-12);
+  background-color: var(--color-background-buttonText);
+}
+
 .lista--destacadas {
   container: lista/inline-size;
 }
@@ -898,6 +1101,15 @@ textarea:disabled {
   display: flex;
 }
 
+.cabecera__crear-subasta {
+  display: none;
+  color: inherit;
+}
+
+.vista--subastas .cabecera__crear-subasta {
+  display: flex;
+}
+
 .logo__titulo {
   color: var(--color-text-icons);
   display: flex;
@@ -1034,6 +1246,8 @@ textarea:disabled {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: var(--space-8);
+  padding-inline: var(--space-16);
 }
 
 .logo__icono {
@@ -1049,7 +1263,17 @@ textarea:disabled {
 }
 
 .sesion--marca {
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-4);
   margin-left: 0;
+  font-size: var(--font-caption);
+  white-space: nowrap;
+}
+
+.sesion--marca .boton--sesion {
+  padding: var(--space-4) var(--space-8);
+  font-size: var(--font-caption);
 }
 
 @media (min-width: 64rem) {
@@ -1071,6 +1295,16 @@ textarea:disabled {
   }
   .cabecera__iconos--escritorio {
     margin-left: 0;
+  }
+  .sesion--marca {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-8);
+    font-size: var(--font-body-secondary);
+  }
+  .sesion--marca .boton--sesion {
+    padding: var(--space-6) var(--space-12);
+    font-size: var(--font-body-secondary);
   }
   .logo__texto {
     display: flex;
@@ -1532,6 +1766,11 @@ textarea:disabled {
   height: auto;
   display: block;
   background-color: var(--color-background-buttonText);
+}
+
+#app > .publicacion .publicacion__imagen {
+  aspect-ratio: 1;
+  object-fit: cover;
 }
 
 .publicacion__acciones {
@@ -2192,8 +2431,8 @@ textarea:disabled {
 }
 
 .mensaje__avatar {
-    width: var(--size-28);
-    height: var(--size-28);
+    width: var(--size-44);
+    height: var(--size-44);
     border-radius: var(--radius-round);
     object-fit: cover;
     flex-shrink: 0;
@@ -2371,6 +2610,58 @@ textarea:disabled {
 
 /* Responsive móvil */
 @media (max-width: 63.99rem) {
+    /* Cabecera principal fija en móvil (logo, iconos, usuario, logout) */
+    .cabecera--marca {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 100;
+        background-color: var(--color-background-buttonText);
+        margin-top: 0;
+        padding: calc(var(--space-44) + var(--space-12)) var(--space-16) var(--space-12);
+    }
+
+    .vista--perfil > .cabecera--marca {
+        display: none;
+    }
+
+    .cabecera--marca .logo__icono {
+        display: none;
+    }
+
+    .precios--subasta {
+        margin-bottom: var(--space-20);
+    }
+
+    #btnVerSubastas {
+        margin-bottom: var(--space-24);
+    }
+
+
+    .cabecera--perfil {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 100;
+        gap: var(--space-8);
+        margin-top: 0;
+        padding: calc(var(--space-44) + var(--space-12)) var(--space-16) var(--space-12);
+        background-color: var(--color-background-buttonText);
+    }
+
+    .cabecera--perfil .boton--modo-plano {
+        display: flex;
+        background: none;
+        color: var(--color-text-icons);
+        padding: 0;
+    }
+
+    body {
+        padding-top: calc(var(--space-44) + var(--space-12) + var(--space-12) + var(--size-44));
+    }
+
     .mensajeria-layout {
         flex-direction: column;
         height: 100%;
@@ -2423,19 +2714,37 @@ textarea:disabled {
         color: var(--color-background-buttonText);
     }
 
-    /* Ajustes chat cabecera en móvil */
+    /* Ajustes chat cabecera en móvil (debajo de cabecera principal fija) */
     .mensajeria-layout.vista-chat .chat__cabecera {
+        position: fixed;
+        top: calc(var(--space-44) + var(--space-12) + var(--space-12) + var(--size-44));
+        left: 0;
+        right: 0;
+        z-index: 40;
         padding: var(--space-10) var(--space-12);
+        background-color: var(--color-background-buttonText);
+        border-bottom: var(--border-width-1) solid var(--color-varios);
+        box-shadow: 0 4px 12px rgba(0,0,0,0.08);
     }
 
     .mensajeria-layout.vista-chat .chat__mensajes {
         padding: var(--space-16);
         gap: var(--space-8);
+        padding-top: calc(var(--space-12) + var(--space-16) + 80px + var(--space-10) + var(--space-12) + var(--size-44) + var(--space-16)); /* Cabecera principal (80px) + cabecera chat + avatar + gap */
+        padding-bottom: calc(var(--space-14) + var(--space-24) + var(--size-26) + var(--space-12) + var(--space-16) + var(--space-24)); /* Espacio para input fijo + su padding + margen */
     }
 
     .mensajeria-layout.vista-chat .chat__enviar {
+        position: fixed;
+        bottom: calc(var(--space-14) + var(--space-24) + var(--size-26)); /* Pegado al footer (altura del menú: padding 14+24 + icono 26) */
+        left: 0;
+        right: 0;
         padding: var(--space-12) var(--space-16);
         gap: var(--space-8);
+        background-color: var(--color-background-buttonText);
+        border-top: var(--border-width-1) solid var(--color-varios);
+        z-index: 50;
+        box-shadow: 0 -4px 12px rgba(0,0,0,0.08);
     }
 
     .mensajeria-layout.vista-chat .mensaje {
@@ -2446,10 +2755,13 @@ textarea:disabled {
     .canciones__lista {
         list-style: none;
         margin: 0;
-        padding: 0;
+        padding: 0 var(--space-24) var(--space-24) var(--space-24);
         display: flex;
-        flex-direction: column;
+        flex-direction: row;
         gap: var(--space-12);
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
     }
 
     .cancion.seleccionada {
@@ -2457,16 +2769,37 @@ textarea:disabled {
         border-radius: var(--buttonRadius);
     }
 
+    .cancion {
+        scroll-snap-align: start;
+    }
+
+    /* --- Botón Confirmar móvil (encima del recuadro, alineado derecha) --- */
+    .foto-prenda--crear {
+        position: relative;
+    }
+
+    .btn-confirmar-movil {
+        width: fit-content;
+        margin: 0 calc((100% - var(--size-250)) / 2) 0 auto; 
+        display: block;
+    }
+
     /* --- Estilos para vista Explorar (móvil) --- */
     .vista--explorar {
         /* Solo móvil: layout simple vertical */
     }
 
-    .vista--explorar header.cabecera {
+    .vista--explorar main header.cabecera {
+        position: fixed;
+        top: calc(var(--space-44) + var(--space-12) + var(--space-12) + var(--size-44));
+        left: 0;
+        right: 0;
+        z-index: 90;
+        margin-top: 0;
         display: flex;
         align-items: center;
         justify-content: space-between;
-        padding: var(--space-16);
+        padding: var(--space-4) var(--space-16) var(--space-12);
         background-color: var(--color-background-buttonText);
         border-bottom: var(--border-width-1) solid var(--color-varios);
     }
@@ -2499,8 +2832,79 @@ textarea:disabled {
         color: var(--color-text-icons);
     }
 
+    .vista--explorar .explorar-usuarios.oculto {
+        display: none;
+    }
+
+    .vista--explorar .explorar-usuarios__grid {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-12);
+    }
+
+    .vista--explorar .explorar-usuario__tarjeta {
+        display: flex;
+        align-items: center;
+        gap: var(--space-12);
+        padding: var(--space-12) var(--space-16);
+        border: var(--border-width-1) solid var(--color-varios);
+        border-radius: var(--radius-16);
+        background-color: var(--color-background-buttonText);
+        color: var(--color-text-icons);
+        font-weight: var(--font-weight-medium);
+        position: relative;
+        box-sizing: border-box;
+        min-height: calc(var(--size-44) + var(--space-32));
+    }
+
+    .vista--explorar .explorar-usuario__area-click {
+        display: flex;
+        align-items: center;
+        gap: var(--space-12);
+        width: 100%;
+        height: 100%;
+        position: absolute;
+        inset: 0;
+        padding: var(--space-12) var(--space-16);
+        border-radius: var(--radius-16);
+        cursor: pointer;
+    }
+
+    .vista--explorar .explorar-usuario__area-click:hover,
+    .vista--explorar .explorar-usuario__area-click:focus {
+        background-color: rgba(var(--color-buttons-rgb), 0.08);
+        outline: none;
+    }
+
+    .vista--explorar .explorar-usuario__tarjeta::after {
+        content: "›";
+        margin-left: auto;
+        font-size: var(--font-title-h2);
+        color: var(--color-buttons);
+    }
+
+    .vista--explorar .explorar-usuario__tarjeta:active {
+        border-color: var(--color-buttons);
+    }
+
+    .vista--explorar .explorar-usuario__avatar {
+        width: var(--size-44);
+        height: var(--size-44);
+        border: var(--storieBorder) solid var(--color-buttons);
+        border-radius: var(--radius-round);
+        object-fit: cover;
+    }
+
     .vista--explorar main {
         padding: var(--space-24) var(--space-16);
+    }
+
+    .vista--explorar #app {
+        padding-top: 0;
+    }
+
+    .vista--explorar #app main {
+        padding-top: calc(var(--size-56) + var(--space-12));
     }
 
     .vista--explorar .subtitulo {
@@ -2515,9 +2919,16 @@ textarea:disabled {
         gap: var(--space-12);
     }
 
+    .vista--explorar .galeria-perfil--tres {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0;
+        padding: 0;
+    }
+
     .vista--explorar .galeria-perfil__item {
         aspect-ratio: 1;
-        border-radius: var(--radius-12);
+        border-radius: 0;
+        box-sizing: border-box;
         overflow: hidden;
     }
 
@@ -2561,7 +2972,7 @@ textarea:disabled {
     /* Desktop: ocultar vista explorar (solo móvil) */
     @media (min-width: 64rem) {
     }
-
+  }
     /* --- Estilos para vista Detalle subasta --- */
     .principal--detalle {
         padding: var(--space-24) var(--space-16);
@@ -2713,6 +3124,81 @@ textarea:disabled {
     display: inline;
   }
   .oculto-escritorio {
+    display: none !important;
+  }
+
+  /* --- Resultados de usuarios en explorar --- */
+  .explorar-usuarios {
+    padding: var(--space-16) var(--space-24);
+  }
+
+  .explorar-usuarios.oculto {
     display: none;
+  }
+
+  .explorar-usuarios__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+    gap: var(--space-12);
+  }
+
+  .explorar-usuario__tarjeta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-6);
+    padding: var(--space-12);
+    background-color: var(--color-background-buttonText);
+    border: var(--border-width-1) solid var(--color-varios);
+    border-radius: var(--radius-12);
+    transition: transform var(--transition-short), box-shadow var(--transition-short);
+    position: relative;
+  }
+
+  .explorar-usuario__area-click {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-6);
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    inset: 0;
+    padding: var(--space-12);
+    border-radius: var(--radius-12);
+    cursor: pointer;
+  }
+
+  .explorar-usuario__area-click:hover,
+  .explorar-usuario__area-click:focus {
+    background-color: rgba(var(--color-buttons-rgb), 0.08);
+    outline: none;
+  }
+
+  .explorar-usuario__tarjeta:hover,
+  .explorar-usuario__tarjeta:focus {
+    transform: translateY(-2px);
+    box-shadow: 0 var(--space-4) var(--space-12) rgba(0,0,0,0.1);
+    outline: none;
+  }
+
+  .explorar-usuario__avatar {
+    width: 56px;
+    height: 56px;
+    border-radius: var(--radius-round);
+    object-fit: cover;
+    border: var(--storieBorder) solid var(--color-buttons);
+    background-color: var(--color-background-buttonText);
+  }
+
+  .explorar-usuario__nombre {
+    font-size: var(--font-caption);
+    font-weight: var(--font-weight-medium);
+    color: var(--color-text-icons);
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    width: 100%;
   }
 }

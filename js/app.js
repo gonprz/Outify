@@ -37,8 +37,8 @@ function init() {
         renderSesion,
     });
 
-    // Rutas públicas con vista implementada en este trozo
-    router.addRoute("/", inicio);
+    // Rutas con vista implementada en este trozo
+    router.addRoute("/", inicio, { protected: true });
     router.addRoute("/login", async (params, contexto) => {
         const { login } = await import("./vistas/login.js");
         login(params, contexto);
@@ -50,11 +50,11 @@ function init() {
         perfil(params, contexto);
     }, { protected: true });
 
-    // Ruta protegida: registro de usuarios.
+    // Ruta pública: registro de usuarios.
     router.addRoute("/registro", async (params, contexto) => {
         const { registro } = await import("./vistas/registro.js");
         registro(params, contexto);
-    }, { protected: true });
+    });
 
     // Ruta protegida: subastas.
     router.addRoute("/subastas", async (params, contexto) => {
@@ -80,23 +80,29 @@ function init() {
         crearSubasta(params, contexto);
     }, { protected: true });
 
-    // Ruta pública: explorar (solo móvil).
+    // Ruta protegida: explorar (solo móvil).
     router.addRoute("/explorar", async (params, contexto) => {
         const { explorar } = await import("./vistas/explorar.js");
         explorar(params, contexto);
-    });
+    }, { protected: true });
 
-    // Ruta pública: detalle de subasta con parámetro :id
+    // Ruta protegida: detalle de subasta con parámetro :id
     router.addRoute("/detalle/:id", async (params, contexto) => {
         const { detalle } = await import("./vistas/detalle.js");
         detalle(params, contexto);
-    });
+    }, { protected: true });
 
-    // Ruta pública: contacto.
+    // Ruta protegida: contacto.
     router.addRoute("/contacto", async (params, contexto) => {
         const { contacto } = await import("./vistas/contacto.js");
         contacto(params, contexto);
-    });
+    }, { protected: true });
+
+    // Ruta protegida: perfil público de usuario (desde explorar)
+    router.addRoute("/usuario/:id", async (params, contexto) => {
+        const { usuarioPublico } = await import("./vistas/usuarioPublico.js");
+        usuarioPublico(params, contexto);
+    }, { protected: true });
 
     // Vista 404
     router.set404(vista404);

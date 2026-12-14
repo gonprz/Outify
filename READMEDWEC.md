@@ -15,11 +15,14 @@ Este proyecto usa módulos de JavaScript, así que para que todo funcione como d
 | 7 | Formulario de registro | Alta de usuarios con validación, que sirve también para editar. No guarda la contraseña | Hecho |
 | 8 | Vista de usuarios | Lista de usuarios registrados con botones de editar y borrar (con confirmación) | Hecho |
 | 9 | Formulario de contacto | Consulta con motivo propio de Outify, teléfono opcional, validación entre campos y contador de caracteres | Hecho |
-| 10 | Mensajes enviados | Lista de mensajes de contacto guardados, con botón de borrar | Hecho |
-| 11 | Cookie del contacto | Recordar nombre y correo del último envío con fecha de caducidad | Pendiente |
+| 10 | Mensajes enviados | Lista de mensajes de contacto guardados, con botón de borrar | A medias (se listan, pero en la SPA borrar no elimina el mensaje) |
+| 11 | Cookie del contacto | Recordar nombre y correo del último envío con fecha de caducidad | Pendiente (la vista de la SPA no la usa) |
 | 12 | Datos asíncronos con json-server | Sustituir datos.js y localStorage por db.json y almacen.js con fetch contra json-server | Hecho |
 | 13 | Búsqueda, filtro y ordenación | Buscador de texto, filtro y ordenación en el servidor mediante parámetros URL en obtenerTodos | Hecho |
 | 14 | Inicio de sesión simulado | Formulario de acceso con sessionStorage, zona de sesión en cabeceras y bloqueo de acciones sin sesión | Hecho |
+| 15 | Enrutador de la SPA | Enrutador propio por hash, con parámetros y vista 404, sin recargar la página | Hecho |
+| 16 | Vistas en un único index.html | Todas las pantallas se pintan con JavaScript dentro de "main#app" | Hecho |
+| 17 | Rutas protegidas | Sin sesión, todo lleva al login salvo el propio login y el registro | Hecho |
 
 ## Mapa de pantallas
 
@@ -266,3 +269,40 @@ GET ayuda.txt
 - **Formato de la respuesta:** texto plano (`response.text()`), no JSON. Contiene el texto de ayuda de la aplicación.
 
 En resumen: la API devuelve JSON estructurado que la app usa para pintar listas y tarjetas; el fichero de texto devuelve un string plano que se muestra tal cual en un `<div>`.
+
+## Hito 4: SPA
+
+### Qué hace ahora
+
+Outify es una SPA: hay un único `index.html` y cada pantalla se pinta con JavaScript dentro de `<main id="app">`, sin recargar la página.
+
+- **Enrutador propio** (`js/router.js`) basado en hash: según la ruta elige la vista, admite parámetros (`:id`) y tiene una vista 404.
+- **La URL acompaña a la vista:** al recargar se mantiene la pantalla y funcionan los botones atrás y adelante.
+- **Sesión:** se guarda en `sessionStorage`, así que sobrevive a una recarga. Sin sesión, todas las pantallas llevan al login salvo el login y el registro. Al cerrar sesión se vuelve al login.
+- **Pantallas:** inicio con historias y publicaciones, buscador de usuarios, perfil propio y de otros, crear publicación, crear subasta, subastas con búsqueda, ordenación y pujas, mensajería, registro y contacto.
+
+Para probarla: `npm install`, `npm run api` en una terminal y abrir `index.html` con Live Server.
+
+### Mapa de rutas
+
+| Ruta | Vista | Requiere sesión |
+| --- | --- | --- |
+| `#/` | Inicio | Sí |
+| `#/login` | Inicio de sesión | No |
+| `#/registro` | Registro y lista de usuarios (la lista solo con sesión) | No |
+| `#/explorar` | Buscador de usuarios | Sí |
+| `#/usuario/:id` | Perfil de otro usuario | Sí |
+| `#/perfil` | Perfil propio | Sí |
+| `#/crear` | Crear publicación | Sí |
+| `#/subastas` | Subastas | Sí |
+| `#/crear-subasta` | Crear subasta | Sí |
+| `#/detalle/:id` | Detalle de una subasta | Sí |
+| `#/mensajeria` | Mensajería | Sí |
+| `#/contacto` | Contacto | Sí |
+| Cualquier otra | Página no encontrada (404) | No |
+
+### Qué falta o falla
+
+- La mensajería muestra conversaciones en las que no participa el usuario que ha entrado.
+- Una subasta que no existe (`#/detalle/999`) deja la pantalla en blanco.
+- Algunos datos se pintan con `innerHTML`, lo que permite inyectar código.

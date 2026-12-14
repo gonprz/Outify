@@ -39,6 +39,7 @@ export function renderSesion(contenedorId = 'zona-sesion') {
         btn.addEventListener('click', () => {
             cerrarSesion();
             renderSesion(contenedorId);
+            window.location.hash = '#/login';
         });
 
         contenedor.appendChild(texto);
